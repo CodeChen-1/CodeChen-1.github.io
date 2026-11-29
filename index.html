@@ -1,582 +1,455 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="solid" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f1120">
-  <meta name="description" content="A portfolio of Android apps, full-stack web projects, and computer-vision tools by CodeChen-1.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="CodeChen-1 — Software portfolio">
-  <meta property="og:description" content="Android apps, full-stack web projects, and computer-vision tools, explained through the work.">
-  <meta property="og:image" content="https://github.com/CodeChen-1.png">
-  <title>CodeChen-1 — Software portfolio</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261128-1">
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chen Yong Hao: Software Developer Portfolio</title>
+<meta name="description" content="Software portfolio of Chen Yong Hao covering full-stack web apps, native Android tools, and computer-vision pipelines.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chen Yong Hao: Software Developer Portfolio">
+<meta property="og:description" content="Full-stack web apps, native Android tools, and computer-vision pipelines built by Chen Yong Hao.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Reddit Sans", system-ui, sans-serif;
+  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: .88;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+  main > section:not(.hero), footer.closing { height: auto; min-height: auto; }
+  .hero__art {
+    background:
+      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+      var(--ground-bg);
+  }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  #projects .panel { --p-h: 260px; }
+  .index-terminal { margin-top: 32px; --p-h: 290px; }
+  .stack-rows { margin-top: 40px; }
+  .stack-tools { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .stack-tools .ic-chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+  @media (max-width: 639px) {
+    #projects .panel { --p-h: 170px; }
+    .index-terminal { --p-h: 240px; }
+    .rows li { grid-template-columns: 1fr; gap: 6px; }
+    .rows__links { justify-content: flex-start; }
+    .rows__value { justify-self: start; }
+    #stack [data-moment="counter-rolls"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #stack [data-moment="counter-rolls"] > div { grid-column: auto; }
+  }
+  @media (max-width: 420px) { .nav__logo { font-size: 16px; gap: 8px; } }
+  .card__links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  .rows__links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
+  .rows--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  @media (min-width: 821px) { #background .rows li { min-height: 112px; align-content: center; } }
+  @media (max-width: 820px) { .rows--cols { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
-  <script>document.documentElement.classList.add("js");</script>
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-mark">CC</div>
-      <div class="preloader-bar"><i></i></div>
-      <div class="preloader-count">00%</div>
+<!-- type: software
+     deal: hero collage, nav nav-centre, close close-word, footer footer-columns, rhythm surface-pairs, buttons solid, mark dots, ground sage, palette soot-pale-lime, type reddit, radius sharp
+     moments: counter-rolls in #stack -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Home</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#index">Index</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stack">Stack</a></div>
+      <div class="nav__item"><a class="nav__link" href="#background">Background</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#projects">See projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Software developer in Subang</h1>
+        <p class="hero__lead">I'm Chen Yong Hao, a Computer Science student at INTI International College Subang (in collaboration with Swinburne University of Technology). I build full-stack web apps, Android tools, and computer-vision projects.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#projects">See projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="mailto:chenlucky74@gmail.com">Email me</a>
+        </div>
+        <p class="hero__proof">10 completed public repositories on GitHub, 6 with architecture diagrams.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="Project workspace showing six documented software builds">
+        <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:20px;--ay:24px;--ay-sm:16px">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Completed" data-work="Tested" data-done="Diagram">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">CodeChen-1 <i>/</i> <b>Repositories</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Filter</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Completed<em>10</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Diagrams<em>6</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Building<em>1</em></span>
+                <span class="ui-win__label">Areas</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Web</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Android</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Vision</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Project</span><span>Stack</span><span>Docs</span><span>Tests</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MD</span><span class="ui-win__who">Misinformation</span><span class="ui-win__sub">React · FastAPI · ML</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">91</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">RF</span><span class="ui-win__who">RoomFlow</span><span class="ui-win__sub">TS · FastAPI · Postgres</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">E2E</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">TM</span><span class="ui-win__who">Task Manager</span><span class="ui-win__sub">FastAPI · SQLite · CLI</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">Pytest</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">BM</span><span class="ui-win__who">Budget Tracker</span><span class="ui-win__sub">Kotlin · MVVM · Room</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">30+</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">RS</span><span class="ui-win__who">Road Safety</span><span class="ui-win__sub">D3.js · TopoJSON</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">2024</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">PM</span><span class="ui-win__who">Parking Monitor</span><span class="ui-win__sub">Flask · YOLOv8 · OCR</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">SQLite</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projects-h">Four flagship software apps</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Misinformation detection app</h3>
+            <p>React 19 and FastAPI compare Logistic Regression, Random Forest, and Hybrid Random Forest with 91 tests.</p>
+            <div class="card__links">
+              <a class="link" href="diagrams/misinformation-detection.html" target="_blank" rel="noreferrer">Read architecture</a>
+              <a class="link" href="https://github.com/CodeChen-1/Misinformation-Detection-System" target="_blank" rel="noreferrer">View repository</a>
+            </div>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:24px;--ay:24px;--ay-sm:16px">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Hybrid Random Forest<time>93%</time></span><span class="ui-note__body">Combined text and metadata signals</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Compare</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">LR</span><span class="ui-note__text"><span class="ui-note__title">Logistic Regression<time>91%</time></span><span class="ui-note__body">TF-IDF word weights, 56 backend tests</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Random Forest<time>88%</time></span><span class="ui-note__body">D3.js charts and CSV batch export</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3>RoomFlow booking app</h3>
+            <p>TypeScript, FastAPI, PostgreSQL exclusion constraints, and Alembic migrations verified by Pytest and Playwright.</p>
+            <div class="card__links">
+              <a class="link" href="diagrams/roomflow.html" target="_blank" rel="noreferrer">Read architecture</a>
+              <a class="link" href="https://github.com/CodeChen-1/RoomFlow" target="_blank" rel="noreferrer">View repository</a>
+            </div>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="12" data-end="16" data-month="Nov">
+                  <div class="ui-cal__head">
+                    <div class="ui-cal__month">RoomFlow <span>Lab 302</span></div>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>Nov 12 – 16</span>
+                    <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
+                    <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
+                  </div>
+                  <div class="ui-cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+                  <div class="ui-cal__days">
+                    <span class="ui-cal__d is-out"><b>28</b></span><span class="ui-cal__d is-out"><b>29</b></span><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d" data-d="1"><b>1</b></span><span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span>
+                    <span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span><span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span><span class="ui-cal__d is-today" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span>
+                    <span class="ui-cal__d is-start" data-d="12"><b>12</b></span><span class="ui-cal__d is-in" data-d="13"><b>13</b></span><span class="ui-cal__d is-in" data-d="14"><b>14</b></span><span class="ui-cal__d is-in" data-d="15"><b>15</b></span><span class="ui-cal__d is-end" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span>
+                    <span class="ui-cal__d" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span><span class="ui-cal__d" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d" data-d="23"><b>23</b></span><span class="ui-cal__d is-mark" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span>
+                    <span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d is-out"><b>1</b></span><span class="ui-cal__d is-out"><b>2</b></span>
+                  </div>
+                  <div class="ui-cal__events">
+                    <div class="ui-cal__ev" data-ev="12">
+                      <span class="ui-cal__date"><b>12</b><i>Nov</i></span>
+                      <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Lab 302 · 09:00</span><span class="ui-cal__evsub">Confirmed, no conflict</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Task management system</h3>
+            <p>FastAPI, SQLAlchemy, and SQLite with JWT authentication, calendar scheduling, and pytest suites.</p>
+            <div class="card__links">
+              <a class="link" href="diagrams/task-management.html" target="_blank" rel="noreferrer">Read architecture</a>
+              <a class="link" href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">View repository</a>
+            </div>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">Today's priorities</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>3 of 5</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Capture incoming tasks</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Assign calendar dates</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Verify JWT auth routes</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sync CLI status filter</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3>Budget milestone tracker</h3>
+            <p>Kotlin MVVM and Room persistence with category limits, goal forecasts, and 30+ instrumented tests.</p>
+            <div class="card__links">
+              <a class="link" href="diagrams/budget-milestone-tracker.html" target="_blank" rel="noreferrer">Read architecture</a>
+              <a class="link" href="https://github.com/CodeChen-1/BudgetMilestoneTracker" target="_blank" rel="noreferrer">View repository</a>
+            </div>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px">
+                <div class="ui ui-panel ui-stat" data-ui="stat" data-from="61" data-to="74" data-suffix="%">
+                  <div class="ui-stat__head">
+                    <div class="ui-stat__top">
+                      <span class="ui-stat__label">Emergency fund target</span>
+                      <span class="ui-stat__range">Room DB<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+                    </div>
+                    <div class="ui-stat__line">
+                      <span class="ui-stat__num" data-stat-num>74%</span>
+                      <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>On track</span>
+                      <span class="ui-stat__sub">forecast ahead of deadline</span>
+                    </div>
+                  </div>
+                  <div class="ui-stat__chart">
+                    <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                      <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                      <g class="ui-stat__bars"><rect rx="3" x="0.00" y="64" width="21.14" height="56"/><rect rx="3" x="29.14" y="58" width="21.14" height="62"/><rect rx="3" x="58.29" y="52" width="21.14" height="68"/><rect rx="3" x="87.43" y="48" width="21.14" height="72"/><rect rx="3" x="116.57" y="42" width="21.14" height="78"/><rect rx="3" x="145.71" y="38" width="21.14" height="82"/><rect rx="3" x="174.86" y="34" width="21.14" height="86"/><rect rx="3" x="204.00" y="30" width="21.14" height="90"/><rect rx="3" x="233.14" y="26" width="21.14" height="94"/><rect rx="3" x="262.29" y="22" width="21.14" height="98"/><rect rx="3" x="291.43" y="20" width="21.14" height="100"/><rect rx="3" x="320.57" y="18" width="21.14" height="102"/><rect rx="3" x="349.71" y="16" width="21.14" height="104"/><rect rx="3" x="378.86" y="14" width="21.14" height="106"/></g>
+                    </svg>
+                    <div class="ui-stat__axis" aria-hidden="true"><span>Week 1</span><span>Week 6</span><span>Current</span></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="index" aria-labelledby="index-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="index-h">More repositories</h2>
+      </div>
+      <ul class="rows rows--cols">
+        <li>
+          <span class="rows__name">Road safety enforcement dashboard<small>D3.js v7 and TopoJSON comparing 2020–2024 Australian data</small></span>
+          <span class="rows__links"><a class="link" href="diagrams/road-safety-dashboard.html" target="_blank" rel="noreferrer">Read architecture</a><a class="link" href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">View repository</a></span>
+        </li>
+        <li>
+          <span class="rows__name">Parking monitoring system<small>Flask, YOLOv8, OpenCV, EasyOCR, and SQLite plate logging</small></span>
+          <span class="rows__links"><a class="link" href="diagrams/parking-monitoring.html" target="_blank" rel="noreferrer">Read architecture</a><a class="link" href="https://github.com/CodeChen-1/Parking-Monitoring-System" target="_blank" rel="noreferrer">View repository</a></span>
+        </li>
+        <li>
+          <span class="rows__name">Rent a car<small>Kotlin Android rental simulation with virtual credits</small></span>
+          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/RentACar" target="_blank" rel="noreferrer">View repository</a></span>
+        </li>
+        <li>
+          <span class="rows__name">Gymnastics scoring app<small>Kotlin Material 3 app tracking apparatus routines</small></span>
+          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/GymnasticsApp" target="_blank" rel="noreferrer">View repository</a></span>
+        </li>
+        <li>
+          <span class="rows__name">Study session planner<small>Focus timer, spaced-repetition recall, and CSV export</small></span>
+          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/Study-Session-Planner" target="_blank" rel="noreferrer">View repository</a></span>
+        </li>
+        <li>
+          <span class="rows__name">IP webcam document scanner<small>Python, OpenCV, and Pillow saving camera outlines as PDF</small></span>
+          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/CamScanner" target="_blank" rel="noreferrer">View repository</a></span>
+        </li>
+        <li>
+          <span class="rows__name">Smart Download Manager<small>Public repository currently in progress</small></span>
+          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/Smart-Download-Manager" target="_blank" rel="noreferrer">View repository</a></span>
+        </li>
+      </ul>
+      <div class="panel index-terminal">
+        <div class="stage"><div class="at-rise fit" style="--fit-max:560px;--ax:max(24px, 50% - 280px);--ay:28px;--ay-sm:20px">
+          <div class="ui ui-panel ui-term" data-ui="terminal-run">
+            <div class="ui-term__head">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-term__title">CodeChen-1/tests</span>
+              <span class="ui-meta">pwsh</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+            </div>
+            <div class="ui-term__screen" data-term-screen>
+              <div class="ui-term__track" data-term-track>
+                <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/repos</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>run-suites --all</span></div>
+                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 suites</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">misinformation/pytest</span><span class="ui-term__n">91 tests</span><span class="ui-term__t">1.4s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">roomflow/playwright</span><span class="ui-term__n">E2E + unit</span><span class="ui-term__t">2.1s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">budget/androidTest</span><span class="ui-term__n">30+ tests</span><span class="ui-term__t">1.8s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">study-planner/node:test</span><span class="ui-term__n">CSV + recall</span><span class="ui-term__t">0.3s</span></div>
+                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>All verified</b><span class="ui-term__dim">across 4 repos</span></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stack-h">Languages and tools</h2>
+      </div>
+      <div class="grid" data-moment="counter-rolls">
+        <div class="span-3"><p class="t-stat">10</p><p class="t-small muted">completed public repositories</p></div>
+        <div class="span-3"><p class="t-stat">6</p><p class="t-small muted">Archify architecture diagrams</p></div>
+        <div class="span-3"><p class="t-stat">42.5%</p><p class="t-small muted">JavaScript across 6 repos</p></div>
+        <div class="span-3"><p class="t-stat">16.2%</p><p class="t-small muted">Kotlin across 3 Android apps</p></div>
+      </div>
+      <ul class="rows rows--cols stack-rows">
+        <li><span class="rows__name">JavaScript<small>530 KB across 6 repositories</small></span><span class="rows__value">42.5%</span></li>
+        <li><span class="rows__name">Kotlin<small>202 KB across 3 Android apps</small></span><span class="rows__value">16.2%</span></li>
+        <li><span class="rows__name">Python<small>191 KB across 5 API and vision repos</small></span><span class="rows__value">15.3%</span></li>
+        <li><span class="rows__name">TypeScript<small>178 KB in RoomFlow</small></span><span class="rows__value">14.2%</span></li>
+        <li><span class="rows__name">CSS<small>78 KB across 6 web projects</small></span><span class="rows__value">6.3%</span></li>
+        <li><span class="rows__name">HTML<small>65 KB across 6 web projects</small></span><span class="rows__value">5.2%</span></li>
+      </ul>
+      <div class="stack-tools" aria-label="Core technologies used in repositories">
+        <span class="ic-chip"><img data-icon="react" src="assets/icons/react.svg" alt="" width="24" height="24">React 19</span>
+        <span class="ic-chip"><img data-icon="typescript" src="assets/icons/typescript.svg" alt="" width="24" height="24">TypeScript</span>
+        <span class="ic-chip"><img data-icon="javascript" src="assets/icons/javascript.svg" alt="" width="24" height="24">JavaScript</span>
+        <span class="ic-chip"><img data-icon="python" src="assets/icons/python.svg" alt="" width="24" height="24">Python</span>
+        <span class="ic-chip"><img data-icon="fastapi" src="assets/icons/fastapi.svg" alt="" width="24" height="24">FastAPI</span>
+        <span class="ic-chip"><img data-icon="postgres" src="assets/icons/postgres.svg" alt="" width="24" height="24">PostgreSQL</span>
+        <span class="ic-chip"><img data-icon="kotlin" src="assets/icons/kotlin.svg" alt="" width="24" height="24">Kotlin</span>
+        <span class="ic-chip"><img data-icon="d3" src="assets/icons/d3.svg" alt="" width="24" height="24">D3.js</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="background" aria-labelledby="background-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="background-h">Experience and education</h2>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li>
+            <span class="rows__name">Kidocode Sdn Bhd — Trainer Assistant<small>Part-time weekends supporting student coding in Python, web, Arduino, and mobile apps</small></span>
+            <span class="rows__value">Apr 2025 – Present</span>
+          </li>
+          <li>
+            <span class="rows__name">Kidocode Sdn Bhd — Software &amp; Tech Intern<small>12-week internship covering coding instruction, project review, and troubleshooting</small></span>
+            <span class="rows__value">Jan – Apr 2025</span>
+          </li>
+          <li>
+            <span class="rows__name">Web Design &amp; Site Builders<small>Designed, configured, and maintained responsive websites in WordPress and Wix</small></span>
+            <span class="rows__value">WordPress · Wix</span>
+          </li>
+        </ul>
+        <ul class="rows span-6 start-7">
+          <li>
+            <span class="rows__name">Bachelor of Computer Science (Software Development)<small>INTI International College Subang · Swinburne collaboration · CGPA 3.40</small></span>
+            <span class="rows__value">2025 – Jul 2027</span>
+          </li>
+          <li>
+            <span class="rows__name">Diploma in Computer Science (Cybersecurity)<small>INTI International College Subang · CGPA 3.42</small></span>
+            <span class="rows__value">2023 – Jul 2025</span>
+          </li>
+          <li>
+            <span class="rows__name">Certifications and languages<small>Cisco Introduction to Cybersecurity · IBM Enterprise Design Thinking · English, Mandarin, Malay, Cantonese</small></span>
+            <span class="rows__value">2024</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Get in touch</h2>
+          <p class="t-lead">Email chenlucky74@gmail.com or browse the repositories on GitHub.</p>
+        </div>
+        <a class="btn btn--primary" href="mailto:chenlucky74@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Chen Yong Hao</a>
+          <p class="footer__lede">Software developer building web, Android, and computer-vision tools.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#index">Repository index</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Profile</h3><ul><li><a href="#stack">Stack</a></li><li><a href="#background">Background</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Links</h3><ul><li><a href="https://github.com/CodeChen-1" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="mailto:chenlucky74@gmail.com">Email</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Chen Yong Hao</span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
     </div>
   </div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <nav class="section-rail" aria-label="Page sections">
-    <a class="section-rail-link is-active" href="#top" data-section-link data-label="Intro" aria-label="Introduction" aria-current="location"><span aria-hidden="true">00</span></a>
-    <a class="section-rail-link" href="#explore" data-section-link data-label="Explore 3D" aria-label="Explore projects in 3D"><span aria-hidden="true">01</span></a>
-    <a class="section-rail-link" href="#work" data-section-link data-label="Work" aria-label="Projects"><span aria-hidden="true">02</span></a>
-    <a class="section-rail-link" href="#in-progress" data-section-link data-label="In progress" aria-label="In progress" hidden><span aria-hidden="true">03</span></a>
-    <a class="section-rail-link" href="#skills" data-section-link data-label="Skills" aria-label="Skills"><span aria-hidden="true">04</span></a>
-    <a class="section-rail-link" href="#about" data-section-link data-label="About" aria-label="About"><span aria-hidden="true">05</span></a>
-  </nav>
-  <header class="site-header">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">CC</span>
-      <span class="brand-copy"><strong>CodeChen-1</strong><small>Project portfolio</small></span>
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a class="nav-github" href="https://github.com/CodeChen-1" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
+</footer>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-inner section-wrap">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> CHEN YONG HAO <span class="eyebrow-divider">/</span> SOFTWARE DEVELOPER</p>
-          <h1 id="hero-title">Make it<br><em id="hero-em">make sense.</em></h1>
-          <p class="hero-intro">I'm Chen Yong Hao, a Computer Science undergraduate at INTI International College Subang (in collaboration with Swinburne University of Technology). I build practical software across full-stack web, Android, and computer vision.</p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#work">Enter the project index <span aria-hidden="true">↓</span></a>
-            <a class="text-link text-link-light" href="https://github.com/CodeChen-1" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-ledger" aria-label="Portfolio contents">
-            <span><strong data-counter="10" data-counter-pad="2">10</strong> PUBLIC PROJECTS</span>
-            <span><strong data-counter="1" data-counter-pad="2">01</strong> IN PROGRESS</span>
-            <span><strong data-counter="3" data-counter-pad="2">03</strong> AREAS OF WORK</span>
-          </div>
-        </div>
-
-        <section class="ranked-showcase" aria-labelledby="ranked-title">
-          <div class="ranked-showcase-heading">
-            <p class="eyebrow"><span class="eyebrow-number">00</span> THE TOP THREE</p>
-            <span class="ranked-showcase-index">RANKED / 10</span>
-          </div>
-          <div class="ranked-showcase-lead">
-            <h2 id="ranked-title">Three strongest<br><em>builds.</em></h2>
-            <p>Editorial ratings weigh engineering depth, complete workflows, README-reported verification, and documentation.</p>
-          </div>
-          <ol class="ranked-projects" id="featured-projects" aria-label="Top three ranked projects"></ol>
-          <p class="ranked-showcase-note">Scores are out of 10. The full project index follows this ranking; in-progress work stays separate.</p>
-        </section>
-      </div>
-      <div class="hero-baseline section-wrap" aria-hidden="true">
-        <span>ANDROID / WEB / COMPUTER VISION</span>
-        <span>CAPTURE&nbsp; — &nbsp;INTERPRET&nbsp; — &nbsp;MOVE FORWARD</span>
-      </div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-run">
-          <span>MISINFORMATION DETECTION</span><i>→</i><span>ROOMFLOW BOOKING</span><i>→</i><span>TASK MANAGEMENT SYSTEM</span><i>→</i><span>BUDGET MILESTONE TRACKER</span><i>→</i><span>ROAD SAFETY DASHBOARD</span><i>→</i><span>PARKING MONITORING</span><i>→</i><span>RENT A CAR</span><i>→</i><span>GYMNASTICS SCORING</span><i>→</i><span>IP WEBCAM SCANNER</span><i>→</i><span>STUDY SESSION PLANNER</span><i>→</i><span>SMART DOWNLOAD MANAGER</span><i>→</i>
-        </div>
-        <div class="ticker-run">
-          <span>MISINFORMATION DETECTION</span><i>→</i><span>ROOMFLOW BOOKING</span><i>→</i><span>TASK MANAGEMENT SYSTEM</span><i>→</i><span>BUDGET MILESTONE TRACKER</span><i>→</i><span>ROAD SAFETY DASHBOARD</span><i>→</i><span>PARKING MONITORING</span><i>→</i><span>RENT A CAR</span><i>→</i><span>GYMNASTICS SCORING</span><i>→</i><span>IP WEBCAM SCANNER</span><i>→</i><span>STUDY SESSION PLANNER</span><i>→</i><span>SMART DOWNLOAD MANAGER</span><i>→</i>
-        </div>
-      </div>
-    </div>
-
-    <section class="orbit-section section-wrap" id="explore" aria-labelledby="orbit-title">
-      <div class="orbit-copy">
-        <p class="eyebrow"><span class="eyebrow-number">01</span> EXPLORE IN 3D</p>
-        <h2 id="orbit-title">Spin the <em>project map.</em></h2>
-        <p>Each node is a project; lines join projects of the same kind. Drag to rotate, hover to read, click to jump to its card.</p>
-        <div class="orbit-ledger">
-          <div class="orbit-ledger-head">
-            <div class="orbit-filters" role="group" aria-label="Filter projects in 3D map">
-              <button type="button" class="orbit-filter is-active" data-orbit-filter="all" aria-pressed="true">All</button>
-              <button type="button" class="orbit-filter" data-orbit-filter="web" aria-pressed="false"><span class="legend-dot" style="--dot-color: #5664ff" aria-hidden="true"></span>Web</button>
-              <button type="button" class="orbit-filter" data-orbit-filter="mobile" aria-pressed="false"><span class="legend-dot" style="--dot-color: #38bdf8" aria-hidden="true"></span>Mobile</button>
-              <button type="button" class="orbit-filter" data-orbit-filter="vision" aria-pressed="false"><span class="legend-dot" style="--dot-color: #c084fc" aria-hidden="true"></span>Vision</button>
-              <button type="button" class="orbit-filter" data-orbit-filter="other" aria-pressed="false"><span class="legend-dot" style="--dot-color: #94a3b8" aria-hidden="true"></span>Other</button>
-            </div>
-          </div>
-          <ul class="orbit-chips" aria-label="Projects (keyboard alternative to the 3D map)"></ul>
-          <div class="orbit-ledger-foot">
-            <span>NODE SIZE SHOWS SCORE</span>
-            <span data-orbit-count>11 PROJECTS</span>
-          </div>
-        </div>
-      </div>
-      <div class="orbit-stage">
-        <canvas class="orbit-canvas" role="img" aria-label="Interactive 3D map of portfolio projects. Use the project list for keyboard access."></canvas>
-        <div class="orbit-label" hidden></div>
-        <button type="button" class="orbit-reset">Reset view</button>
-        <span class="orbit-hint" aria-hidden="true">DRAG TO ROTATE / CLICK A NODE</span>
-      </div>
-    </section>
-    <section class="work-section section-wrap" id="work" aria-labelledby="work-title">
-      <div class="section-intro" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="eyebrow-number">02</span> THE INDEX</p>
-          <h2 id="work-title">Browse the systems.</h2>
-        </div>
-        <p class="section-summary">Ten completed projects are rated and ranked by engineering depth, workflow completeness, README-reported verification, and documentation. The index follows that order.</p>
-      </div>
-
-      <div class="project-controls" data-reveal="late">
-        <div class="filter-list" role="group" aria-label="Filter projects by area">
-          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All work <span data-filter-count="all">11</span></button>
-          <button class="filter-button" type="button" data-filter="mobile" aria-pressed="false">Mobile <span data-filter-count="mobile">3</span></button>
-          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web <span data-filter-count="web">5</span></button>
-          <button class="filter-button" type="button" data-filter="vision" aria-pressed="false">Computer vision <span data-filter-count="vision">2</span></button>
-          <button class="filter-button" type="button" data-filter="other" aria-pressed="false">Other <span data-filter-count="other">1</span></button>
-        </div>
-        <label class="search-box">
-          <span class="sr-only">Search projects</span>
-          <span class="search-icon" aria-hidden="true"></span>
-          <input id="project-search" type="search" placeholder="Search projects or tools" autocomplete="off">
-          <kbd>/</kbd>
-        </label>
-      </div>
-
-      <div id="project-count" class="result-count" data-reveal="late" role="status" aria-live="polite"></div>
-      <div class="project-grid" id="project-grid"></div>
-      <p class="source-note" data-reveal>Project details are based on public repository READMEs. Repositories without public source are clearly marked as in progress.</p>
-    </section>
-
-    <section class="progress-section section-wrap" id="in-progress" aria-labelledby="progress-title" hidden>
-      <div class="progress-intro" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="eyebrow-number">03</span> CURRENTLY BUILDING</p>
-          <h2 id="progress-title">In progress.</h2>
-        </div>
-        <p class="section-summary">Projects in this section are under development. Each card shows the source and documentation currently available in its public repository.</p>
-      </div>
-      <div class="in-progress-grid" id="in-progress-grid"></div>
-    </section>
-
-    <section class="skills-section section-wrap" id="skills" aria-labelledby="skills-title">
-      <div class="section-intro skills-intro" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="eyebrow-number">04</span> THE TOOLKIT</p>
-          <h2 id="skills-title">Skills in practice.</h2>
-        </div>
-        <p class="section-summary">Languages, tools, and techniques shown across these repositories. Percentage weights reflect GitHub repository byte counts across the 10 public project repositories, with no self-rated proficiency levels.</p>
-      </div>
-
-      <div class="lang-chart-panel" data-reveal>
-        <div class="lang-breakdown-head">
-          <span>LANGUAGE WEIGHT · GITHUB REPOSITORY BYTES</span>
-          <span>11 PROJECT REPOS · 1.25 MB</span>
-        </div>
-        <div class="lang-chart-body">
-          <div class="lang-donut-wrap">
-            <svg class="lang-donut" viewBox="0 0 180 180" role="img" aria-label="Language distribution by bytes: JavaScript 42.5%, Kotlin 16.2%, Python 15.3%, TypeScript 14.2%, CSS 6.3%, HTML 5.2%, Other 0.3%">
-              <circle class="lang-track" cx="90" cy="90" r="68"></circle>
-              <circle class="lang-slice" data-lang="js" data-label="JAVASCRIPT · 6 REPOS" data-value="42.5%" cx="90" cy="90" r="68" stroke="#3039c8" stroke-dasharray="176.19 427.26" stroke-dashoffset="0"></circle>
-              <circle class="lang-slice" data-lang="kotlin" data-label="KOTLIN · 3 REPOS" data-value="16.2%" cx="90" cy="90" r="68" stroke="#5664ff" stroke-dasharray="67.19 427.26" stroke-dashoffset="-177.99"></circle>
-              <circle class="lang-slice" data-lang="python" data-label="PYTHON · 5 REPOS" data-value="15.3%" cx="90" cy="90" r="68" stroke="#0284c7" stroke-dasharray="63.38 427.26" stroke-dashoffset="-246.98"></circle>
-              <circle class="lang-slice" data-lang="ts" data-label="TYPESCRIPT · 1 REPO" data-value="14.2%" cx="90" cy="90" r="68" stroke="#2563eb" stroke-dasharray="58.96 427.26" stroke-dashoffset="-312.16"></circle>
-              <circle class="lang-slice" data-lang="css" data-label="CSS · 6 REPOS" data-value="6.3%" cx="90" cy="90" r="68" stroke="#0d9488" stroke-dasharray="26.00 427.26" stroke-dashoffset="-372.92"></circle>
-              <circle class="lang-slice" data-lang="html" data-label="HTML · 6 REPOS" data-value="5.2%" cx="90" cy="90" r="68" stroke="#7c3aed" stroke-dasharray="21.62 427.26" stroke-dashoffset="-400.72"></circle>
-              <circle class="lang-slice" data-lang="other" data-label="JAVA · BATCH · MAKO" data-value="0.3%" cx="90" cy="90" r="68" stroke="#64748b" stroke-dasharray="1.32 427.26" stroke-dashoffset="-424.14"></circle>
-            </svg>
-            <div class="lang-donut-center" aria-hidden="true">
-              <strong data-donut-value>1.25 MB</strong>
-              <span data-donut-label>11 PROJECT REPOS</span>
-            </div>
-          </div>
-          <ul class="lang-rows">
-            <li class="lang-row" data-lang="js" tabindex="0">
-              <span class="lang-dot" style="--dot-color: #3039c8" aria-hidden="true"></span>
-              <span class="lang-row-name">JavaScript</span>
-              <span class="lang-row-meta">530 KB · 6 repos</span>
-              <strong class="lang-row-pct">42.5%</strong>
-            </li>
-            <li class="lang-row" data-lang="kotlin" tabindex="0">
-              <span class="lang-dot" style="--dot-color: #5664ff" aria-hidden="true"></span>
-              <span class="lang-row-name">Kotlin</span>
-              <span class="lang-row-meta">202 KB · 3 repos</span>
-              <strong class="lang-row-pct">16.2%</strong>
-            </li>
-            <li class="lang-row" data-lang="python" tabindex="0">
-              <span class="lang-dot" style="--dot-color: #0284c7" aria-hidden="true"></span>
-              <span class="lang-row-name">Python</span>
-              <span class="lang-row-meta">191 KB · 5 repos</span>
-              <strong class="lang-row-pct">15.3%</strong>
-            </li>
-            <li class="lang-row" data-lang="ts" tabindex="0">
-              <span class="lang-dot" style="--dot-color: #2563eb" aria-hidden="true"></span>
-              <span class="lang-row-name">TypeScript</span>
-              <span class="lang-row-meta">178 KB · 1 repo</span>
-              <strong class="lang-row-pct">14.2%</strong>
-            </li>
-            <li class="lang-row" data-lang="css" tabindex="0">
-              <span class="lang-dot" style="--dot-color: #0d9488" aria-hidden="true"></span>
-              <span class="lang-row-name">CSS</span>
-              <span class="lang-row-meta">78 KB · 6 repos</span>
-              <strong class="lang-row-pct">6.3%</strong>
-            </li>
-            <li class="lang-row" data-lang="html" tabindex="0">
-              <span class="lang-dot" style="--dot-color: #7c3aed" aria-hidden="true"></span>
-              <span class="lang-row-name">HTML</span>
-              <span class="lang-row-meta">65 KB · 6 repos</span>
-              <strong class="lang-row-pct">5.2%</strong>
-            </li>
-            <li class="lang-row" data-lang="other" tabindex="0">
-              <span class="lang-dot" style="--dot-color: #64748b" aria-hidden="true"></span>
-              <span class="lang-row-name">Other (Java · Batch · Mako)</span>
-              <span class="lang-row-meta">4 KB · 3 repos</span>
-              <strong class="lang-row-pct">0.3%</strong>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="skills-grid">
-        <article class="skill-card" data-reveal style="--lang-color: #3039c8; --lang-pct: 42.5%">
-          <header class="skill-card-heading">
-            <div>
-              <p class="skill-kicker">01 / LANGUAGE</p>
-              <h3>JavaScript</h3>
-            </div>
-            <div class="skill-weight">
-              <span class="skill-domain">WEB · INTERACTION</span>
-              <strong>42.5%</strong>
-            </div>
-          </header>
-          <p class="skill-summary">Interactive interfaces, dashboards, and browser-based workflows.</p>
-          <div class="skill-profile">
-            <section class="skill-block" aria-label="JavaScript techniques">
-              <h4>TECHNIQUES</h4>
-              <ul class="skill-methods">
-                <li>Interactive maps, charts, and data comparisons</li>
-                <li>Search, filtering, and visible task state</li>
-                <li>Local focus logs and CSV export</li>
-              </ul>
-            </section>
-            <section class="skill-block" aria-label="JavaScript tools">
-              <h4>TOOLS</h4>
-              <div class="skill-tags">
-                <span>React 19</span><span>D3.js v7</span><span>TopoJSON Client v3</span><span>DOM / SVG</span>
-              </div>
-            </section>
-          </div>
-          <div class="skill-evidence">
-            <h4>PROJECT EVIDENCE</h4>
-            <div class="skill-project-links">
-              <a href="https://github.com/CodeChen-1/Misinformation-Detection-System" target="_blank" rel="noreferrer">Misinformation detection</a>
-              <a href="https://github.com/CodeChen-1/Study-Session-Planner" target="_blank" rel="noreferrer">Study session planner</a>
-              <a href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">Task management</a>
-              <a href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">Road safety dashboard</a>
-              <a href="https://github.com/CodeChen-1/Parking-Monitoring-System" target="_blank" rel="noreferrer">Parking monitor</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="skill-card" data-reveal style="--lang-color: #5664ff; --lang-pct: 16.2%">
-          <header class="skill-card-heading">
-            <div>
-              <p class="skill-kicker">02 / LANGUAGE</p>
-              <h3>Kotlin</h3>
-            </div>
-            <div class="skill-weight">
-              <span class="skill-domain">ANDROID · MOBILE</span>
-              <strong>16.2%</strong>
-            </div>
-          </header>
-          <p class="skill-summary">Native apps built around tracking, rental, and scoring flows.</p>
-          <div class="skill-profile">
-            <section class="skill-block" aria-label="Kotlin techniques">
-              <h4>TECHNIQUES</h4>
-              <ul class="skill-methods">
-                <li>MVVM structure with local data persistence</li>
-                <li>Budget goals, forecasts, and progress states</li>
-                <li>Rental lifecycle and routine-score tracking</li>
-              </ul>
-            </section>
-            <section class="skill-block" aria-label="Kotlin tools">
-              <h4>TOOLS</h4>
-              <div class="skill-tags">
-                <span>Android</span><span>MVVM</span><span>Room</span><span>Material Components</span><span>Material 3</span>
-              </div>
-            </section>
-          </div>
-          <div class="skill-evidence">
-            <h4>PROJECT EVIDENCE</h4>
-            <div class="skill-project-links">
-              <a href="https://github.com/CodeChen-1/BudgetMilestoneTracker" target="_blank" rel="noreferrer">Budget milestone tracker</a>
-              <a href="https://github.com/CodeChen-1/RentACar" target="_blank" rel="noreferrer">Rent a car</a>
-              <a href="https://github.com/CodeChen-1/GymnasticsApp" target="_blank" rel="noreferrer">Gymnastics scoring app</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="skill-card" data-reveal style="--lang-color: #0284c7; --lang-pct: 15.3%">
-          <header class="skill-card-heading">
-            <div>
-              <p class="skill-kicker">03 / LANGUAGE</p>
-              <h3>Python</h3>
-            </div>
-            <div class="skill-weight">
-              <span class="skill-domain">API · DATA · VISION</span>
-              <strong>15.3%</strong>
-            </div>
-          </header>
-          <p class="skill-summary">Services, data workflows, and computer-vision projects.</p>
-          <div class="skill-profile">
-            <section class="skill-block" aria-label="Python techniques">
-              <h4>TECHNIQUES</h4>
-              <ul class="skill-methods">
-                <li>Model comparison and word-level analysis</li>
-                <li>Object detection, OCR, and document edges</li>
-                <li>API-backed workflows and structured storage</li>
-              </ul>
-            </section>
-            <section class="skill-block" aria-label="Python tools">
-              <h4>TOOLS</h4>
-              <div class="skill-tags">
-                <span>FastAPI</span><span>Flask</span><span>scikit-learn</span><span>YOLOv8</span><span>OpenCV</span><span>EasyOCR</span><span>PostgreSQL</span><span>Alembic</span><span>SQLAlchemy</span><span>SQLite</span>
-              </div>
-            </section>
-          </div>
-          <div class="skill-evidence">
-            <h4>PROJECT EVIDENCE</h4>
-            <div class="skill-project-links">
-              <a href="https://github.com/CodeChen-1/Misinformation-Detection-System" target="_blank" rel="noreferrer">Misinformation detection</a>
-              <a href="https://github.com/CodeChen-1/RoomFlow" target="_blank" rel="noreferrer">RoomFlow</a>
-              <a href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">Task management</a>
-              <a href="https://github.com/CodeChen-1/Parking-Monitoring-System" target="_blank" rel="noreferrer">Parking monitor</a>
-              <a href="https://github.com/CodeChen-1/CamScanner" target="_blank" rel="noreferrer">CamScanner</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="skill-card" data-reveal style="--lang-color: #2563eb; --lang-pct: 14.2%">
-          <header class="skill-card-heading">
-            <div>
-              <p class="skill-kicker">04 / LANGUAGE</p>
-              <h3>TypeScript</h3>
-            </div>
-            <div class="skill-weight">
-              <span class="skill-domain">WEB · TYPE-SAFE UI</span>
-              <strong>14.2%</strong>
-            </div>
-          </header>
-          <p class="skill-summary">Typed frontend architecture for scheduling, conflict checks, and admin views.</p>
-          <div class="skill-profile">
-            <section class="skill-block" aria-label="TypeScript techniques">
-              <h4>TECHNIQUES</h4>
-              <ul class="skill-methods">
-                <li>Typed API contracts for rooms and bookings</li>
-                <li>Interactive calendar and slot-conflict UI</li>
-                <li>Reusable form state and admin analytics</li>
-              </ul>
-            </section>
-            <section class="skill-block" aria-label="TypeScript tools">
-              <h4>TOOLS</h4>
-              <div class="skill-tags">
-                <span>TypeScript</span><span>Vite</span><span>React</span><span>Tailwind CSS</span>
-              </div>
-            </section>
-          </div>
-          <div class="skill-evidence">
-            <h4>PROJECT EVIDENCE</h4>
-            <div class="skill-project-links">
-              <a href="https://github.com/CodeChen-1/RoomFlow" target="_blank" rel="noreferrer">RoomFlow</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="skill-card" data-reveal style="--lang-color: #0d9488; --lang-pct: 6.3%">
-          <header class="skill-card-heading">
-            <div>
-              <p class="skill-kicker">05 / STYLING</p>
-              <h3>CSS</h3>
-            </div>
-            <div class="skill-weight">
-              <span class="skill-domain">LAYOUT · MOTION</span>
-              <strong>6.3%</strong>
-            </div>
-          </header>
-          <p class="skill-summary">Responsive layouts, visual hierarchy, and interactive state styling.</p>
-          <div class="skill-profile">
-            <section class="skill-block" aria-label="CSS techniques">
-              <h4>TECHNIQUES</h4>
-              <ul class="skill-methods">
-                <li>Responsive Grid and Flexbox layouts</li>
-                <li>Custom properties, dark/light surfaces, and motion</li>
-              </ul>
-            </section>
-            <section class="skill-block" aria-label="CSS tools">
-              <h4>TOOLS</h4>
-              <div class="skill-tags">
-                <span>CSS Grid</span><span>Flexbox</span><span>Custom Properties</span><span>Keyframes</span>
-              </div>
-            </section>
-          </div>
-          <div class="skill-evidence">
-            <h4>PROJECT EVIDENCE</h4>
-            <div class="skill-project-links">
-              <a href="https://github.com/CodeChen-1/RoomFlow" target="_blank" rel="noreferrer">RoomFlow</a>
-              <a href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">Task management</a>
-              <a href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">Road safety dashboard</a>
-              <a href="https://github.com/CodeChen-1/Study-Session-Planner" target="_blank" rel="noreferrer">Study session planner</a>
-              <a href="https://github.com/CodeChen-1/Parking-Monitoring-System" target="_blank" rel="noreferrer">Parking monitor</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="skill-card" data-reveal style="--lang-color: #7c3aed; --lang-pct: 5.2%">
-          <header class="skill-card-heading">
-            <div>
-              <p class="skill-kicker">06 / MARKUP</p>
-              <h3>HTML</h3>
-            </div>
-            <div class="skill-weight">
-              <span class="skill-domain">STRUCTURE · A11Y</span>
-              <strong>5.2%</strong>
-            </div>
-          </header>
-          <p class="skill-summary">Semantic page structure, accessible forms, and dashboard views.</p>
-          <div class="skill-profile">
-            <section class="skill-block" aria-label="HTML techniques">
-              <h4>TECHNIQUES</h4>
-              <ul class="skill-methods">
-                <li>Semantic landmarks and accessible controls</li>
-                <li>Interactive tables, filters, and dashboard layouts</li>
-              </ul>
-            </section>
-            <section class="skill-block" aria-label="HTML tools">
-              <h4>TOOLS</h4>
-              <div class="skill-tags">
-                <span>HTML5</span><span>ARIA</span><span>Semantic DOM</span><span>SVG</span>
-              </div>
-            </section>
-          </div>
-          <div class="skill-evidence">
-            <h4>PROJECT EVIDENCE</h4>
-            <div class="skill-project-links">
-              <a href="https://github.com/CodeChen-1/RoomFlow" target="_blank" rel="noreferrer">RoomFlow</a>
-              <a href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">Task management</a>
-              <a href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">Road safety dashboard</a>
-              <a href="https://github.com/CodeChen-1/Study-Session-Planner" target="_blank" rel="noreferrer">Study session planner</a>
-              <a href="https://github.com/CodeChen-1/Parking-Monitoring-System" target="_blank" rel="noreferrer">Parking monitor</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="about-section" id="about" aria-labelledby="about-title">
-      <div class="section-wrap about-inner" data-reveal>
-        <div class="about-label">
-          <p class="eyebrow"><span class="eyebrow-number">05</span> BACKGROUND</p>
-          <span class="about-mark" aria-hidden="true">05</span>
-        </div>
-        <div class="about-copy">
-          <h2 id="about-title">Chen Yong Hao —<br><em>Software Developer.</em></h2>
-          <p>Computer Science undergraduate majoring in Software Development at INTI International College Subang, in a collaboration program with Swinburne University of Technology (expected Jul 2027). Completed a 12-week internship at Kidocode Sdn Bhd and continue part-time as a trainer assistant.</p>
-          <div class="about-links">
-            <a class="text-link text-link-light" href="mailto:chenlucky74@gmail.com">chenlucky74@gmail.com <span aria-hidden="true">↗</span></a>
-            <a class="text-link text-link-light" href="https://github.com/CodeChen-1" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="about-index" aria-label="Work categories">
-          <div><span>A</span><strong>Capture</strong><small>Tasks · expenses · images</small></div>
-          <div><span>B</span><strong>Understand</strong><small>Models · logs · progress</small></div>
-          <div><span>C</span><strong>Move forward</strong><small>Plan · decide · complete</small></div>
-        </div>
-      </div>
-
-      <div class="section-wrap about-credentials" data-reveal>
-        <article class="cred-card">
-          <p class="cred-kicker">01 / EXPERIENCE</p>
-          <ul class="cred-list">
-            <li>
-              <div class="cred-head">
-                <strong>Kidocode Sdn Bhd</strong>
-                <span>Apr 2025 – Present</span>
-              </div>
-              <p class="cred-role">Trainer Assistant (part-time, weekends) · Jan–Apr 2025 Intern (12 weeks)</p>
-              <p class="cred-note">Supported student coding in Python, web development, Arduino/Tinkercad, and mobile apps; reviewed work and troubleshot hardware, software, and connectivity issues.</p>
-            </li>
-            <li>
-              <div class="cred-head">
-                <strong>Web Design &amp; Site Builders</strong>
-                <span>WordPress · Wix</span>
-              </div>
-              <p class="cred-note">Designed, configured, and maintained responsive websites using WordPress and Wix, including layout customization and content publishing workflows.</p>
-            </li>
-          </ul>
-        </article>
-
-        <article class="cred-card">
-          <p class="cred-kicker">02 / EDUCATION &amp; CERTIFICATIONS</p>
-          <ul class="cred-list">
-            <li>
-              <div class="cred-head">
-                <strong>Bachelor of Computer Science (Software Development)</strong>
-                <span>Aug 2025 – Jul 2027</span>
-              </div>
-              <p class="cred-role">INTI International College Subang · Collaboration program with Swinburne University of Technology · CGPA 3.4 / 4.00</p>
-            </li>
-            <li>
-              <div class="cred-head">
-                <strong>Diploma in Computer Science (Cybersecurity)</strong>
-                <span>Aug 2023 – Jul 2025</span>
-              </div>
-              <p class="cred-role">INTI International College Subang · CGPA 3.42 / 4.00</p>
-            </li>
-            <li>
-              <div class="cred-tags" aria-label="Certifications and languages">
-                <span>Cisco Intro to Cybersecurity (2024)</span>
-                <span>IBM Enterprise Design Thinking (2024)</span>
-                <span>English · Mandarin · Malay · Cantonese</span>
-              </div>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer section-wrap" data-reveal>
-    <a class="brand footer-brand" href="#top" aria-label="CodeChen-1 Project portfolio, back to top">
-      <span class="brand-mark" aria-hidden="true">CC</span>
-      <span class="brand-copy"><strong>CodeChen-1</strong><small>Chen Yong Hao</small></span>
-    </a>
-    <div class="footer-copy">
-      <p>Built for the web. Grounded in the source.</p>
-      <p class="footer-disclosure">Any resemblance to existing apps is purely coincidental.</p>
-    </div>
-    <div class="footer-links">
-      <a class="footer-link" href="mailto:chenlucky74@gmail.com">Email <span aria-hidden="true">↗</span></a>
-      <a class="footer-link" href="https://github.com/CodeChen-1" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-    </div>
-  </footer>
-
-  <button class="to-top" type="button" aria-label="Back to top">↑</button>
-  <div class="grain" aria-hidden="true"></div>
-
-  <script src="projects.js?v=20261127-14"></script>
-  <script src="app.js?v=20261127-14"></script>
-  <script type="module" src="hero-3d.js?v=20261127-1"></script>
-  <script type="module" src="orbit-3d.js?v=20261127-11"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
