@@ -79,8 +79,21 @@
   .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
   .rows__links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
   .rows--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  #projects .card > .loop-pause { display: none; }
+  .index-group + .index-group { margin-top: 32px; }
+  .index-group__label { margin: 0 0 12px; color: var(--muted); font: 500 var(--t-label)/1.3 var(--font-text); }
   @media (min-width: 821px) { #background .rows li { min-height: 112px; align-content: center; } }
   @media (max-width: 820px) { .rows--cols { grid-template-columns: 1fr; } }
+  @container ui-win (min-width: 540px) {
+    .hero .ui-win__body { grid-template-columns: 132px 1fr; }
+    .hero .ui-win__cols, .hero .ui-win__row { grid-template-columns: 24px 116px minmax(0, 1fr) 84px; gap: 0 12px; padding: 0 16px; }
+  }
+  .hero button.ui-win__nav { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+  .hero button.ui-win__nav:not(.is-on) { background: transparent; }
+  .hero button.ui-win__nav:hover:not(.is-on) { background: color-mix(in oklab, var(--u-ink) 5%, transparent); color: var(--u-ink); }
+  .hero button.ui-win__nav:focus-visible { outline: 1px solid var(--p-accent); outline-offset: -1px; }
+  .hero .ui-win__row[hidden] { display: none; }
+  .hero .ui-win__row.is-first { box-shadow: none; }
 </style>
 </head>
 <body>
@@ -108,7 +121,7 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Software developer in Subang</h1>
+        <h1 id="hero-h">CS student majoring in Software Development</h1>
         <p class="hero__lead">I'm Chen Yong Hao, a Computer Science student at INTI International College Subang (in collaboration with Swinburne University of Technology). I build full-stack web apps, Android tools, and computer-vision projects.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#projects">See projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -116,7 +129,7 @@
         </div>
         <p class="hero__proof">10 completed public repositories on GitHub, 6 with architecture diagrams.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Project workspace showing six documented software builds">
+      <div class="hero__art span-6 start-7" role="region" aria-label="Project workspace showing six documented software builds">
         <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:20px;--ay:24px;--ay-sm:16px">
           <div class="ui ui-panel ui-win" data-ui="window" data-open="Completed" data-work="Tested" data-done="Diagram">
             <div class="ui-win__bar">
@@ -126,24 +139,24 @@
               <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Filter</span><span class="ui-kbd">/</span></span>
             </div>
             <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Completed<em>10</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Diagrams<em>6</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Building<em>1</em></span>
+              <nav class="ui-win__side" aria-label="Filter repositories by area">
+                <button type="button" class="ui-win__nav is-on" data-filter="all" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>All<em>6</em></button>
                 <span class="ui-win__label">Areas</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Web</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Android</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Vision</span>
+                <button type="button" class="ui-win__nav" data-filter="web" aria-pressed="false"><span class="ui-win__hash" aria-hidden="true">#</span>Web<em>2</em></button>
+                <button type="button" class="ui-win__nav" data-filter="api" aria-pressed="false"><span class="ui-win__hash" aria-hidden="true">#</span>API<em>1</em></button>
+                <button type="button" class="ui-win__nav" data-filter="android" aria-pressed="false"><span class="ui-win__hash" aria-hidden="true">#</span>Android<em>1</em></button>
+                <button type="button" class="ui-win__nav" data-filter="data" aria-pressed="false"><span class="ui-win__hash" aria-hidden="true">#</span>Data<em>1</em></button>
+                <button type="button" class="ui-win__nav" data-filter="vision" aria-pressed="false"><span class="ui-win__hash" aria-hidden="true">#</span>Vision<em>1</em></button>
               </nav>
               <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Project</span><span>Stack</span><span>Docs</span><span>Tests</span></div>
+                <div class="ui-win__cols" aria-hidden="true"><span>Project</span><span>Stack</span><span>Area</span></div>
                 <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MD</span><span class="ui-win__who">Misinformation</span><span class="ui-win__sub">React · FastAPI · ML</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">91</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">RF</span><span class="ui-win__who">RoomFlow</span><span class="ui-win__sub">TS · FastAPI · Postgres</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">E2E</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">TM</span><span class="ui-win__who">Task Manager</span><span class="ui-win__sub">FastAPI · SQLite · CLI</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">Pytest</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">BM</span><span class="ui-win__who">Budget Tracker</span><span class="ui-win__sub">Kotlin · MVVM · Room</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">30+</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">RS</span><span class="ui-win__who">Road Safety</span><span class="ui-win__sub">D3.js · TopoJSON</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">2024</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">PM</span><span class="ui-win__who">Parking Monitor</span><span class="ui-win__sub">Flask · YOLOv8 · OCR</span><span class="ui-win__st is-done" data-st>Diagram</span><span class="ui-win__age">SQLite</span></li>
+                  <li class="ui-win__row" data-row data-area="web"><span class="ui-avatar" data-tone="1">MD</span><span class="ui-win__who">Misinformation</span><span class="ui-win__sub">React · FastAPI · ML</span><span class="ui-win__st is-done" data-st>Web</span></li>
+                  <li class="ui-win__row" data-row data-area="web"><span class="ui-avatar" data-tone="3">RF</span><span class="ui-win__who">RoomFlow</span><span class="ui-win__sub">TS · FastAPI · Postgres</span><span class="ui-win__st is-done" data-st>Web</span></li>
+                  <li class="ui-win__row" data-row data-area="api"><span class="ui-avatar" data-tone="4">TM</span><span class="ui-win__who">Task Manager</span><span class="ui-win__sub">FastAPI · SQLite · CLI</span><span class="ui-win__st is-done" data-st>API</span></li>
+                  <li class="ui-win__row" data-row data-area="android"><span class="ui-avatar" data-tone="2">BM</span><span class="ui-win__who">Budget Tracker</span><span class="ui-win__sub">Kotlin · MVVM · Room</span><span class="ui-win__st is-done" data-st>Android</span></li>
+                  <li class="ui-win__row" data-row data-area="data"><span class="ui-avatar" data-tone="5">RS</span><span class="ui-win__who">Road Safety</span><span class="ui-win__sub">D3.js · TopoJSON</span><span class="ui-win__st is-done" data-st>Data</span></li>
+                  <li class="ui-win__row" data-row data-area="vision"><span class="ui-avatar" data-tone="3">PM</span><span class="ui-win__who">Parking Monitor</span><span class="ui-win__sub">Flask · YOLOv8 · OCR</span><span class="ui-win__st is-done" data-st>Vision</span></li>
                 </ul>
               </div>
             </div>
@@ -156,8 +169,9 @@
   <section class="section g2" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="group">
-        <div class="section-head">
+        <div class="section-head section-head--split">
           <h2 id="projects-h">Four flagship software apps</h2>
+          <button class="btn btn--secondary" type="button" id="projects-motion-toggle" aria-pressed="false">Pause previews</button>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
@@ -168,7 +182,7 @@
               <a class="link" href="https://github.com/CodeChen-1/Misinformation-Detection-System" target="_blank" rel="noreferrer">View repository</a>
             </div>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:24px;--ay:24px;--ay-sm:16px">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-notify" data-ui="notify">
                   <ul class="ui-notify__list" data-notify-list>
                     <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Hybrid Random Forest<time>93%</time></span><span class="ui-note__body">Combined text and metadata signals</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Compare</span></li>
@@ -228,7 +242,7 @@
               <a class="link" href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">View repository</a>
             </div>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-panel ui-checks" data-ui="checklist">
                   <div class="ui-checks__head">
                     <div class="ui-title">Today's priorities</div>
@@ -255,7 +269,7 @@
               <a class="link" href="https://github.com/CodeChen-1/BudgetMilestoneTracker" target="_blank" rel="noreferrer">View repository</a>
             </div>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-panel ui-stat" data-ui="stat" data-from="61" data-to="74" data-suffix="%">
                   <div class="ui-stat__head">
                     <div class="ui-stat__top">
@@ -290,36 +304,44 @@
       <div class="section-head">
         <h2 id="index-h">More repositories</h2>
       </div>
-      <ul class="rows rows--cols">
-        <li>
-          <span class="rows__name">Road safety enforcement dashboard<small>D3.js v7 and TopoJSON comparing 2020–2024 Australian data</small></span>
-          <span class="rows__links"><a class="link" href="diagrams/road-safety-dashboard.html" target="_blank" rel="noreferrer">Read architecture</a><a class="link" href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">View repository</a></span>
-        </li>
-        <li>
-          <span class="rows__name">Parking monitoring system<small>Flask, YOLOv8, OpenCV, EasyOCR, and SQLite plate logging</small></span>
-          <span class="rows__links"><a class="link" href="diagrams/parking-monitoring.html" target="_blank" rel="noreferrer">Read architecture</a><a class="link" href="https://github.com/CodeChen-1/Parking-Monitoring-System" target="_blank" rel="noreferrer">View repository</a></span>
-        </li>
-        <li>
-          <span class="rows__name">Rent a car<small>Kotlin Android rental simulation with virtual credits</small></span>
-          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/RentACar" target="_blank" rel="noreferrer">View repository</a></span>
-        </li>
-        <li>
-          <span class="rows__name">Gymnastics scoring app<small>Kotlin Material 3 app tracking apparatus routines</small></span>
-          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/GymnasticsApp" target="_blank" rel="noreferrer">View repository</a></span>
-        </li>
-        <li>
-          <span class="rows__name">Study session planner<small>Focus timer, spaced-repetition recall, and CSV export</small></span>
-          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/Study-Session-Planner" target="_blank" rel="noreferrer">View repository</a></span>
-        </li>
-        <li>
-          <span class="rows__name">IP webcam document scanner<small>Python, OpenCV, and Pillow saving camera outlines as PDF</small></span>
-          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/CamScanner" target="_blank" rel="noreferrer">View repository</a></span>
-        </li>
-        <li>
-          <span class="rows__name">Smart Download Manager<small>Public repository currently in progress</small></span>
-          <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/Smart-Download-Manager" target="_blank" rel="noreferrer">View repository</a></span>
-        </li>
-      </ul>
+      <div class="index-group">
+        <p class="index-group__label">With architecture diagrams</p>
+        <ul class="rows rows--cols">
+          <li>
+            <span class="rows__name">Road safety enforcement dashboard<small>D3.js v7 and TopoJSON comparing 2020–2024 Australian data</small></span>
+            <span class="rows__links"><a class="link" href="diagrams/road-safety-dashboard.html" target="_blank" rel="noreferrer">Read architecture</a><a class="link" href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">View repository</a></span>
+          </li>
+          <li>
+            <span class="rows__name">Parking monitoring system<small>Flask, YOLOv8, OpenCV, EasyOCR, and SQLite plate logging</small></span>
+            <span class="rows__links"><a class="link" href="diagrams/parking-monitoring.html" target="_blank" rel="noreferrer">Read architecture</a><a class="link" href="https://github.com/CodeChen-1/Parking-Monitoring-System" target="_blank" rel="noreferrer">View repository</a></span>
+          </li>
+        </ul>
+      </div>
+      <div class="index-group">
+        <p class="index-group__label">Other repositories</p>
+        <ul class="rows rows--cols">
+          <li>
+            <span class="rows__name">Rent a car<small>Kotlin Android rental simulation with virtual credits</small></span>
+            <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/RentACar" target="_blank" rel="noreferrer">View repository</a></span>
+          </li>
+          <li>
+            <span class="rows__name">Gymnastics scoring app<small>Kotlin Material 3 app tracking apparatus routines</small></span>
+            <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/GymnasticsApp" target="_blank" rel="noreferrer">View repository</a></span>
+          </li>
+          <li>
+            <span class="rows__name">Study session planner<small>Focus timer, spaced-repetition recall, and CSV export</small></span>
+            <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/Study-Session-Planner" target="_blank" rel="noreferrer">View repository</a></span>
+          </li>
+          <li>
+            <span class="rows__name">IP webcam document scanner<small>Python, OpenCV, and Pillow saving camera outlines as PDF</small></span>
+            <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/CamScanner" target="_blank" rel="noreferrer">View repository</a></span>
+          </li>
+          <li>
+            <span class="rows__name">Smart Download Manager<small>Public repository currently in progress</small></span>
+            <span class="rows__links"><a class="link" href="https://github.com/CodeChen-1/Smart-Download-Manager" target="_blank" rel="noreferrer">View repository</a></span>
+          </li>
+        </ul>
+      </div>
       <div class="panel index-terminal">
         <div class="stage"><div class="at-rise fit" style="--fit-max:560px;--ax:max(24px, 50% - 280px);--ay:28px;--ay-sm:20px">
           <div class="ui ui-panel ui-term" data-ui="terminal-run">
@@ -451,5 +473,48 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+(() => {
+  const toggle = document.getElementById('projects-motion-toggle');
+  const cards = [...document.querySelectorAll('#projects .card')];
+  let sectionPaused = false;
+  const setCardPaused = (card, wantPaused) => {
+    const btn = card.querySelector('.loop-pause');
+    if (!btn) return;
+    if ((btn.getAttribute('aria-pressed') === 'true') !== wantPaused) btn.click();
+  };
+  cards.forEach(card => {
+    card.addEventListener('pointerenter', () => setCardPaused(card, true));
+    card.addEventListener('pointerleave', () => { if (!sectionPaused) setCardPaused(card, false); });
+  });
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      sectionPaused = !sectionPaused;
+      toggle.setAttribute('aria-pressed', String(sectionPaused));
+      toggle.textContent = sectionPaused ? 'Play previews' : 'Pause previews';
+      cards.forEach(card => setCardPaused(card, sectionPaused));
+    });
+  }
+  const filterBtns = [...document.querySelectorAll('.hero .ui-win__side [data-filter]')];
+  const heroRows = [...document.querySelectorAll('.hero .ui-win__row')];
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const area = btn.dataset.filter;
+      filterBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('is-on', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      let firstShown = false;
+      heroRows.forEach(row => {
+        const show = area === 'all' || row.dataset.area === area;
+        row.hidden = !show;
+        row.classList.toggle('is-first', show && !firstShown);
+        if (show) firstShown = true;
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
