@@ -75,7 +75,7 @@
   }
   .hero .ui-win { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px rgba(0, 0, 0, 0.35); }
   .hero__proof { font-size: var(--t-small); color: var(--muted); }
-  #projects .panel { --p-h: 210px; }
+  #projects .panel { --p-h: 218px; }
   #projects .grid { row-gap: 28px; }
   #projects .section-head { margin-bottom: 24px; }
   #projects .stage { --fade-h: 28px; }
@@ -90,7 +90,7 @@
   #projects .ui-checks__head { height: 38px; }
   #projects .ui-check { height: 34px; }
   #projects .ui-stat__head { padding: 12px 14px 4px; }
-  #projects .ui-stat__svg { height: 78px; }
+  #projects .ui-stat__svg { height: 64px; }
   .stack-rows { margin-top: 40px; }
   .stack-tools { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
   .stack-tools .ic-chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
@@ -119,7 +119,7 @@
   .hero button.ui-win__nav { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
   .hero button.ui-win__nav:not(.is-on) { background: transparent; }
   .hero button.ui-win__nav:hover:not(.is-on) { background: color-mix(in oklab, var(--u-ink) 5%, transparent); color: var(--u-ink); }
-  .hero button.ui-win__nav:focus-visible { outline: 1px solid var(--p-accent); outline-offset: -1px; }
+  .hero button.ui-win__nav:focus-visible { outline: 2px solid var(--p-action); outline-offset: 2px; }
   .hero .ui-win__row[hidden] { display: none; }
   .hero .ui-win__row.is-first { box-shadow: none; }
   .sec-eyebrow {
@@ -182,8 +182,7 @@
   }
   .repo-item__head::-webkit-details-marker { display: none; }
   .repo-item__head:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
-  .repo-item__head:focus:not(:focus-visible) { outline: none; }
-  .repo-item__head:focus-visible { outline: 1px solid var(--p-accent); outline-offset: -1px; }
+  .repo-item__head:focus-visible { outline: 2px solid var(--p-action); outline-offset: 2px; }
   .repo-item__title { display: block; flex: 1 1 auto; min-width: 0; font-weight: 500; }
   .repo-item__title small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
   .repo-item__tag {
@@ -305,7 +304,7 @@
       font: 500 11px/1 var(--font-mono);
       color: var(--muted);
       text-decoration: none;
-      opacity: 0.55;
+      opacity: 0.9;
       transition: opacity 180ms ease, color 180ms ease;
     }
     .sec-rail a::after {
@@ -318,6 +317,7 @@
     .sec-rail a:hover, .sec-rail a.is-active { opacity: 1; color: var(--p-accent); }
     .sec-rail a.is-active::after { width: 18px; }
   }
+  #projects-motion-toggle:focus-visible, #repo-more-btn:focus-visible { outline: 2px solid var(--p-action); outline-offset: 2px; }
 </style>
 </head>
 <body>
