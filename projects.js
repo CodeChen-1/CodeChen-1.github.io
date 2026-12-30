@@ -156,18 +156,16 @@ window.PORTFOLIO_PROJECTS = [
   {
     name: "Smart-Download-Manager",
     title: "Smart Download Manager",
+    rank: 11,
     category: "other",
-    kind: "PUBLIC REPOSITORY",
-    state: "In progress",
-    description: "This project is currently in progress. Its public repository does not yet include source files or a README, so implementation details are not available yet.",
-    features: [],
-    stack: [],
-    testing: "",
-    visual: "progress",
-    visualLabel: "A project in progress; source files and a README are not public yet.",
-    isInProgress: true,
-    hasSource: false,
-    hasReadme: false,
+    kind: "JAVA CLI + WEB UI · CONCURRENCY",
+    state: "CLI + offline Web UI",
+    description: "A zero-dependency Java 17 concurrent download manager with a CLI and built-in local offline Web UI. Supports bounded thread-pool execution, resumable partial downloads, and exponential retry backoff.",
+    features: ["Fixed-size ExecutorService thread pool with thread-safe status tracking and Ctrl+C cancellation", "Resumable .part downloads validating Range, If-Range, ETag/Last-Modified, and Content-Range headers", "Exponential retry backoff and local 127.0.0.1 HttpServer Web UI (--ui) with live progress, Cancel, and Resume"],
+    stack: ["Java 17", "HttpClient", "ExecutorService", "HttpServer", "HTML"],
+    testing: "Includes 5 zero-dependency test suites (RetryPolicyTest, FileDownloaderResumeRetryTest, DownloadManagerAsyncTest, WebServerTest, AppCliTest).",
+    visual: "tasks",
+    visualLabel: "Queued downloads run concurrently through a bounded thread pool with resumable partial files, retry backoff, and a local Web UI.",
     repo: "https://github.com/CodeChen-1/Smart-Download-Manager"
   },
   {
@@ -185,5 +183,20 @@ window.PORTFOLIO_PROJECTS = [
     visual: "study",
     visualLabel: "A 25-minute focus timer pairs with spaced-repetition recall prompts and CSV export.",
     repo: "https://github.com/CodeChen-1/Study-Session-Planner"
+  },
+  {
+    name: "support-triage",
+    title: "Support triage agent",
+    rank: 12,
+    category: "web",
+    kind: "BACKEND API · MCP AGENT",
+    state: "Triage + MCP agent",
+    description: "A FastAPI and PostgreSQL support-triage backend that extracts structured ticket metadata with Gemini and investigates customer orders through a read-only MCP server to draft grounded replies.",
+    features: ["Crash-safe POST /tickets/ingest persisting raw emails before Pydantic-validated Gemini extraction", "Read-only stdio MCP server exposing get_order_by_id and get_customer_orders over PostgreSQL", "Multi-turn agent endpoint (POST /tickets/{ticket_id}/investigate) recording tools_used and suggested replies"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Gemini", "MCP"],
+    testing: "Includes a 12-case evaluation harness (evals/run_eval.py) checking schema validity, category accuracy, order_id match, and latency.",
+    visual: "models",
+    visualLabel: "Incoming support emails are persisted to PostgreSQL, extracted into a Pydantic schema, and investigated through a read-only MCP order server.",
+    repo: "https://github.com/CodeChen-1/support-triage"
   }
 ];
