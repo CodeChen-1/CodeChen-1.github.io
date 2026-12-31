@@ -40,10 +40,6 @@
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/stat/fragment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -75,25 +71,214 @@
   }
   .hero .ui-win { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px rgba(0, 0, 0, 0.35); }
   .hero__proof { font-size: var(--t-small); color: var(--muted); }
-  #projects .panel { --p-h: 218px; }
+  #projects .panel {
+    --p-h: 224px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
   #projects .grid { row-gap: 28px; }
   #projects .section-head { margin-bottom: 24px; }
-  #projects .stage { --fade-h: 28px; }
-  #projects .stage > .at-rise { top: 14px; }
-  #projects .ui-notify__list { gap: 6px; }
-  #projects .ui-note { height: 52px; }
-  #projects .ui-cal__head { height: 40px; }
-  #projects .ui-cal__dow span { height: 18px; line-height: 18px; font-size: 11px; }
-  #projects .ui-cal__days { row-gap: 2px; padding-bottom: 8px; }
-  #projects .ui-cal__d { height: 24px; font-size: 12px; }
-  #projects .ui-cal__d b { width: 22px; height: 22px; }
-  #projects .ui-checks__head { height: 38px; }
-  #projects .ui-check { height: 34px; }
-  #projects .ui-stat__head { padding: 12px 14px 4px; }
-  #projects .ui-stat__svg { height: 64px; }
+  .proj-ui {
+    width: 100%;
+    max-width: 440px;
+    background: #141311;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: grid;
+    gap: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px rgba(0, 0, 0, 0.3);
+    transition: transform 200ms ease, border-color 200ms ease;
+  }
+  #projects .card:hover .proj-ui {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--p-accent) 30%, rgba(255, 255, 255, 0.12));
+  }
+  .proj-ui__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font: 500 11px/1 var(--font-mono);
+    color: #9b958b;
+  }
+  .proj-pill {
+    font: 500 10.5px/1 var(--font-mono);
+    padding: 4px 8px;
+    border-radius: 999px;
+    color: var(--p-accent);
+    background: color-mix(in oklab, var(--p-accent) 12%, transparent);
+    border: 1px solid color-mix(in oklab, var(--p-accent) 28%, transparent);
+    white-space: nowrap;
+  }
+  .proj-pill.is-err {
+    color: #e4a38f;
+    background: rgba(201, 123, 99, 0.14);
+    border-color: rgba(201, 123, 99, 0.35);
+  }
+  .proj-pill.is-muted {
+    color: #c8c1b5;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .proj-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .proj-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font: 500 12.5px/1.2 var(--font-mono);
+    color: #f2efe9;
+  }
+  .proj-slot small { font: 400 11.5px/1.2 var(--font-text); color: #9b958b; }
+  .proj-slot.is-err { border-color: rgba(201, 123, 99, 0.3); background: rgba(201, 123, 99, 0.06); }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj-tag {
+    font: 500 11px/1 var(--font-mono);
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f2efe9;
+  }
+  .proj-tag b { color: var(--p-accent); font-weight: 500; }
+  .proj-quote {
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 2px solid var(--p-accent);
+    font: 400 12.5px/1.45 var(--font-text);
+    color: #d7d1c7;
+  }
+  .proj-bars { display: grid; gap: 8px; }
+  .proj-bar { display: grid; gap: 4px; }
+  .proj-bar__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 500 12px/1.2 var(--font-text);
+    color: #f2efe9;
+  }
+  .proj-bar__row span:last-child { font-family: var(--font-mono); font-size: 11.5px; color: #c8c1b5; }
+  .proj-bar__track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .proj-bar__track i { display: block; height: 100%; width: var(--pct, 0%); border-radius: inherit; background: var(--c, var(--p-accent)); }
+  .proj-tokens { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+  .proj-token {
+    font: 500 11px/1 var(--font-mono);
+    padding: 4px 7px;
+    border-radius: 5px;
+    color: #e4a38f;
+    background: rgba(201, 123, 99, 0.12);
+    border: 1px solid rgba(201, 123, 99, 0.28);
+  }
+  .proj-roundup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    background: color-mix(in oklab, var(--p-accent) 7%, transparent);
+    border: 1px solid color-mix(in oklab, var(--p-accent) 24%, transparent);
+    font: 500 12px/1.2 var(--font-mono);
+    color: #f2efe9;
+  }
+  .proj-roundup b { color: var(--p-accent); font-weight: 500; }
   .stack-rows { margin-top: 40px; }
   .stack-tools { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
   .stack-tools .ic-chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+  .stack-groups { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 820px) { .stack-groups { grid-template-columns: 1fr; } }
+  .stack-group {
+    padding: 20px 22px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+  }
+  .stack-group__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack-group__label {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font: 500 11.5px/1.2 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .stack-group__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--p-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-accent) 18%, transparent);
+    flex-shrink: 0;
+  }
+  .stack-group__count {
+    font: 500 11px/1 var(--font-mono);
+    color: var(--muted);
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg) 60%, var(--surface));
+  }
+  .stack-rows-list { display: grid; }
+  .stack-row {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--line) 65%, transparent);
+  }
+  .stack-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  @media (max-width: 520px) { .stack-row { grid-template-columns: 1fr; gap: 8px; } }
+  .stack-row__cat {
+    font: 500 11px/1.3 var(--font-mono);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .stack-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-tag {
+    display: inline-flex;
+    align-items: center;
+    font: 500 12.5px/1.2 var(--font-text);
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--bg) 75%, var(--surface));
+    border: 1px solid var(--line);
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+  .stack-tag:hover {
+    border-color: color-mix(in oklab, var(--p-accent) 55%, var(--line));
+    background: color-mix(in oklab, var(--p-accent) 8%, var(--surface));
+    color: #fffaf0;
+    transform: translateY(-1px);
+  }
   @media (max-width: 639px) {
     #projects .panel { --p-h: 170px; }
     .rows li { grid-template-columns: 1fr; gap: 6px; }
@@ -107,7 +292,6 @@
   .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
   .rows__links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
   .rows--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
-  #projects .card > .loop-pause { display: none; }
   .index-group + .index-group { margin-top: 32px; }
   .index-group__label { margin: 0 0 12px; color: var(--muted); font: 500 var(--t-label)/1.3 var(--font-text); }
   @media (min-width: 821px) { #background .rows li { min-height: 116px; align-content: start; } }
@@ -541,7 +725,6 @@
     .sec-rail a:hover, .sec-rail a.is-active { opacity: 1; color: var(--p-accent); }
     .sec-rail a.is-active::after { width: 18px; }
   }
-  #projects-motion-toggle:focus-visible, #repo-more-btn:focus-visible { outline: 2px solid var(--p-action); outline-offset: 2px; }
   .nav__cmd {
     display: inline-flex;
     align-items: center;
@@ -757,7 +940,7 @@
               <button type="button" class="arch-tab is-on" role="tab" aria-selected="true" data-arch="roomflow">RoomFlow</button>
               <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="triage">Support Triage</button>
               <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="misinfo">Misinformation</button>
-              <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="parking">Parking CV</button>
+              <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="budget">Budget Tracker</button>
             </div>
             <div class="arch-stage">
               <div class="arch-flow">
@@ -808,14 +991,56 @@
 
   <section class="section" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <p class="sec-eyebrow"><b>01</b> Projects</p>
-          <h2 id="projects-h">Four flagship software apps</h2>
-        </div>
-        <button class="btn btn--secondary" type="button" id="projects-motion-toggle" aria-pressed="false">Pause previews</button>
+      <div class="section-head">
+        <p class="sec-eyebrow"><b>01</b> Projects</p>
+        <h2 id="projects-h">Four flagship software apps</h2>
       </div>
       <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>RoomFlow booking app</h3>
+            <p>TypeScript, FastAPI, PostgreSQL exclusion constraints, and Alembic migrations verified by Pytest and Playwright.</p>
+            <div class="card__links">
+              <a class="link" href="https://room-flow-rho.vercel.app" target="_blank" rel="noreferrer">Live demo</a>
+              <a class="link" href="diagrams/roomflow.html" target="_blank" rel="noreferrer">Read architecture</a>
+              <a class="link" href="https://github.com/CodeChen-1/RoomFlow" target="_blank" rel="noreferrer">View repository</a>
+            </div>
+            <div class="panel">
+              <div class="proj-ui" aria-label="RoomFlow schedule conflict preview">
+                <div class="proj-ui__head">
+                  <span>Lab 302 · UTC Schedule</span>
+                  <span class="proj-pill">GiST Active</span>
+                </div>
+                <ul class="proj-slots">
+                  <li class="proj-slot"><span>09:00–10:30 <small>Sprint sync</small></span><span class="proj-pill is-muted">Confirmed</span></li>
+                  <li class="proj-slot is-err"><span>10:00–11:00 <small>Overlap attempt</small></span><span class="proj-pill is-err">409 Blocked</span></li>
+                  <li class="proj-slot"><span>10:30–12:00 <small>Open window</small></span><span class="proj-pill">Available</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3>Support triage agent</h3>
+            <p>FastAPI, PostgreSQL, Gemini, and a read-only MCP server for email triage, order lookup, reply drafts, and 12-case evals.</p>
+            <div class="card__links">
+              <a class="link" href="https://github.com/CodeChen-1/support-triage" target="_blank" rel="noreferrer">View repository</a>
+            </div>
+            <div class="panel">
+              <div class="proj-ui" aria-label="Support triage pipeline preview">
+                <div class="proj-ui__head">
+                  <span>POST /triage · Ticket #4821</span>
+                  <span class="proj-pill">12/12 evals</span>
+                </div>
+                <div class="proj-tags">
+                  <span class="proj-tag">intent: <b>refund</b></span>
+                  <span class="proj-tag">priority: <b>high</b></span>
+                  <span class="proj-tag">MCP lookup <b>✓</b></span>
+                </div>
+                <div class="proj-quote">Verified order status in read-only Postgres before drafting reply: refund window eligible under 30-day policy.</div>
+              </div>
+            </div>
+          </article>
+
           <article class="card card--row card--open span-6">
             <h3>Misinformation detection app</h3>
             <p>React 19 and FastAPI compare Logistic Regression, Random Forest, and Hybrid Random Forest with 91 tests.</p>
@@ -824,78 +1049,22 @@
               <a class="link" href="https://github.com/CodeChen-1/Misinformation-Detection-System" target="_blank" rel="noreferrer">View repository</a>
             </div>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
-                <div class="ui ui-notify" data-ui="notify">
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Hybrid Random Forest<time>93%</time></span><span class="ui-note__body">Combined text and metadata signals</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Compare</span></li>
-                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">LR</span><span class="ui-note__text"><span class="ui-note__title">Logistic Regression<time>91%</time></span><span class="ui-note__body">TF-IDF word weights, 56 backend tests</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Random Forest<time>88%</time></span><span class="ui-note__body">D3.js charts and CSV batch export</span></span></li>
-                  </ul>
+              <div class="proj-ui" aria-label="Misinformation model accuracy comparison preview">
+                <div class="proj-ui__head">
+                  <span>Model comparison · constraint_test</span>
+                  <span class="proj-pill">91 tests</span>
                 </div>
-              </div></div>
-            </div>
-          </article>
-
-          <article class="card card--row card--open span-6">
-            <h3>RoomFlow booking app</h3>
-            <p>TypeScript, FastAPI, PostgreSQL exclusion constraints, and Alembic migrations verified by Pytest and Playwright.</p>
-            <div class="card__links">
-              <a class="link" href="diagrams/roomflow.html" target="_blank" rel="noreferrer">Read architecture</a>
-              <a class="link" href="https://github.com/CodeChen-1/RoomFlow" target="_blank" rel="noreferrer">View repository</a>
-            </div>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
-                <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="12" data-end="16" data-month="Nov">
-                  <div class="ui-cal__head">
-                    <div class="ui-cal__month">RoomFlow <span>Lab 302</span></div>
-                    <span class="ui-spacer"></span>
-                    <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>Nov 12 – 16</span>
-                    <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
-                    <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
-                  </div>
-                  <div class="ui-cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
-                  <div class="ui-cal__days">
-                    <span class="ui-cal__d is-out"><b>28</b></span><span class="ui-cal__d is-out"><b>29</b></span><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d" data-d="1"><b>1</b></span><span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span>
-                    <span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span><span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span><span class="ui-cal__d is-today" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span>
-                    <span class="ui-cal__d is-start" data-d="12"><b>12</b></span><span class="ui-cal__d is-in" data-d="13"><b>13</b></span><span class="ui-cal__d is-in" data-d="14"><b>14</b></span><span class="ui-cal__d is-in" data-d="15"><b>15</b></span><span class="ui-cal__d is-end" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span>
-                    <span class="ui-cal__d" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span><span class="ui-cal__d" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d" data-d="23"><b>23</b></span><span class="ui-cal__d is-mark" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span>
-                    <span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d is-out"><b>1</b></span><span class="ui-cal__d is-out"><b>2</b></span>
-                  </div>
-                  <div class="ui-cal__events">
-                    <div class="ui-cal__ev" data-ev="12">
-                      <span class="ui-cal__date"><b>12</b><i>Nov</i></span>
-                      <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Lab 302 · 09:00</span><span class="ui-cal__evsub">Confirmed, no conflict</span></span>
-                    </div>
-                  </div>
+                <div class="proj-bars">
+                  <div class="proj-bar"><div class="proj-bar__row"><span>Hybrid Random Forest</span><span>88.6%</span></div><div class="proj-bar__track"><i style="--pct:88.6%;--c:#e2b87b"></i></div></div>
+                  <div class="proj-bar"><div class="proj-bar__row"><span>Logistic Regression</span><span>82.6%</span></div><div class="proj-bar__track"><i style="--pct:82.6%;--c:#7a9ec2"></i></div></div>
+                  <div class="proj-bar"><div class="proj-bar__row"><span>Random Forest</span><span>80.3%</span></div><div class="proj-bar__track"><i style="--pct:80.3%;--c:#8a9a86"></i></div></div>
                 </div>
-              </div></div>
-            </div>
-          </article>
-
-          <article class="card card--row card--open span-6">
-            <h3>Task management system</h3>
-            <p>FastAPI, SQLAlchemy, and SQLite with JWT authentication, calendar scheduling, and pytest suites.</p>
-            <div class="card__links">
-              <a class="link" href="diagrams/task-management.html" target="_blank" rel="noreferrer">Read architecture</a>
-              <a class="link" href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">View repository</a>
-            </div>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
-                <div class="ui ui-panel ui-checks" data-ui="checklist">
-                  <div class="ui-checks__head">
-                    <div class="ui-title">Today's priorities</div>
-                    <span class="ui-spacer"></span>
-                    <div class="ui-meta" data-checks-count>3 of 5</div>
-                  </div>
-                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
-                  <ul class="ui-checks__list">
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Capture incoming tasks</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Assign calendar dates</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Verify JWT auth routes</span></li>
-                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sync CLI status filter</span></li>
-                  </ul>
+                <div class="proj-tokens">
+                  <span class="proj-token">urgency</span>
+                  <span class="proj-token">link_count</span>
+                  <span class="proj-token">char_entropy</span>
                 </div>
-              </div></div>
+              </div>
             </div>
           </article>
 
@@ -907,29 +1076,20 @@
               <a class="link" href="https://github.com/CodeChen-1/BudgetMilestoneTracker" target="_blank" rel="noreferrer">View repository</a>
             </div>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:24px;--ay-sm:16px" data-ui-loop>
-                <div class="ui ui-panel ui-stat" data-ui="stat" data-from="61" data-to="74" data-suffix="%">
-                  <div class="ui-stat__head">
-                    <div class="ui-stat__top">
-                      <span class="ui-stat__label">Emergency fund target</span>
-                      <span class="ui-stat__range">Room DB<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
-                    </div>
-                    <div class="ui-stat__line">
-                      <span class="ui-stat__num" data-stat-num>74%</span>
-                      <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>On track</span>
-                      <span class="ui-stat__sub">forecast ahead of deadline</span>
-                    </div>
-                  </div>
-                  <div class="ui-stat__chart">
-                    <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-                      <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
-                      <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
-                      <g class="ui-stat__bars"><rect rx="3" x="0.00" y="64" width="21.14" height="56"/><rect rx="3" x="29.14" y="58" width="21.14" height="62"/><rect rx="3" x="58.29" y="52" width="21.14" height="68"/><rect rx="3" x="87.43" y="48" width="21.14" height="72"/><rect rx="3" x="116.57" y="42" width="21.14" height="78"/><rect rx="3" x="145.71" y="38" width="21.14" height="82"/><rect rx="3" x="174.86" y="34" width="21.14" height="86"/><rect rx="3" x="204.00" y="30" width="21.14" height="90"/><rect rx="3" x="233.14" y="26" width="21.14" height="94"/><rect rx="3" x="262.29" y="22" width="21.14" height="98"/><rect rx="3" x="291.43" y="20" width="21.14" height="100"/><rect rx="3" x="320.57" y="18" width="21.14" height="102"/><rect rx="3" x="349.71" y="16" width="21.14" height="104"/><rect rx="3" x="378.86" y="14" width="21.14" height="106"/></g>
-                    </svg>
-                    <div class="ui-stat__axis" aria-hidden="true"><span>Week 1</span><span>Week 6</span><span>Current</span></div>
-                  </div>
+              <div class="proj-ui" aria-label="Budget milestone tracker preview">
+                <div class="proj-ui__head">
+                  <span>Monthly limits · RM</span>
+                  <span class="proj-pill">On track</span>
                 </div>
-              </div></div>
+                <div class="proj-bars">
+                  <div class="proj-bar"><div class="proj-bar__row"><span>Food</span><span>RM 340 / 400</span></div><div class="proj-bar__track"><i style="--pct:85%;--c:#c97b63"></i></div></div>
+                  <div class="proj-bar"><div class="proj-bar__row"><span>Transport</span><span>RM 120 / 200</span></div><div class="proj-bar__track"><i style="--pct:60%;--c:#e2b87b"></i></div></div>
+                </div>
+                <div class="proj-roundup">
+                  <span>Smart Round-Up → Goal</span>
+                  <b>+RM 0.60</b>
+                </div>
+              </div>
             </div>
           </article>
       </div>
@@ -945,25 +1105,13 @@
         </div>
         <div class="repo-filters" role="group" aria-label="Filter repositories by category">
           <button type="button" class="filter-pill is-on" data-cat="all" aria-pressed="true">All<em>8</em></button>
-          <button type="button" class="filter-pill" data-cat="diagrams" aria-pressed="false">Diagrams<em>2</em></button>
+          <button type="button" class="filter-pill" data-cat="diagrams" aria-pressed="false">Diagrams<em>3</em></button>
           <button type="button" class="filter-pill" data-cat="web" aria-pressed="false">AI &amp; Web<em>3</em></button>
           <button type="button" class="filter-pill" data-cat="android" aria-pressed="false">Android<em>2</em></button>
           <button type="button" class="filter-pill" data-cat="systems" aria-pressed="false">Systems &amp; Vision<em>3</em></button>
         </div>
       </div>
       <div class="repo-grid" id="repo-grid">
-        <article class="repo-card" data-cats="diagrams web">
-          <div class="repo-card__top">
-            <span class="repo-lang" style="--c:#e2b87b">JavaScript</span>
-            <span class="repo-card__tag">Diagram</span>
-          </div>
-          <h3>Road safety enforcement dashboard</h3>
-          <p>D3.js v7 and TopoJSON comparing 2020–2024 Australian data.</p>
-          <div class="repo-card__links">
-            <a class="link" href="diagrams/road-safety-dashboard.html" target="_blank" rel="noreferrer">Read architecture</a>
-            <a class="link" href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">View repository</a>
-          </div>
-        </article>
         <article class="repo-card" data-cats="diagrams systems">
           <div class="repo-card__top">
             <span class="repo-lang" style="--c:#7a9ec2">Python</span>
@@ -986,34 +1134,28 @@
             <a class="link" href="https://github.com/CodeChen-1/Smart-Download-Manager" target="_blank" rel="noreferrer">View repository</a>
           </div>
         </article>
-        <article class="repo-card" data-cats="web">
+        <article class="repo-card" data-cats="diagrams web">
           <div class="repo-card__top">
             <span class="repo-lang" style="--c:#7a9ec2">Python</span>
+            <span class="repo-card__tag">Diagram</span>
           </div>
-          <h3>Support triage agent</h3>
-          <p>FastAPI, PostgreSQL, Gemini, and a read-only MCP server for email triage, order lookup, reply drafts, and 12-case evals.</p>
+          <h3>Task management system</h3>
+          <p>FastAPI, SQLAlchemy, and SQLite with JWT authentication, calendar scheduling, and pytest suites.</p>
           <div class="repo-card__links">
-            <a class="link" href="https://github.com/CodeChen-1/support-triage" target="_blank" rel="noreferrer">View repository</a>
+            <a class="link" href="diagrams/task-management.html" target="_blank" rel="noreferrer">Read architecture</a>
+            <a class="link" href="https://github.com/CodeChen-1/Task-Management-System" target="_blank" rel="noreferrer">View repository</a>
           </div>
         </article>
-        <article class="repo-card" data-cats="android">
+        <article class="repo-card" data-cats="diagrams web">
           <div class="repo-card__top">
-            <span class="repo-lang" style="--c:#b38cb4">Kotlin</span>
+            <span class="repo-lang" style="--c:#e2b87b">JavaScript</span>
+            <span class="repo-card__tag">Diagram</span>
           </div>
-          <h3>Rent a car</h3>
-          <p>Kotlin Android rental simulation with virtual credits.</p>
+          <h3>Road safety enforcement dashboard</h3>
+          <p>D3.js v7 and TopoJSON comparing 2020–2024 Australian data.</p>
           <div class="repo-card__links">
-            <a class="link" href="https://github.com/CodeChen-1/RentACar" target="_blank" rel="noreferrer">View repository</a>
-          </div>
-        </article>
-        <article class="repo-card" data-cats="android">
-          <div class="repo-card__top">
-            <span class="repo-lang" style="--c:#b38cb4">Kotlin</span>
-          </div>
-          <h3>Gymnastics scoring app</h3>
-          <p>Kotlin Material 3 app tracking apparatus routines.</p>
-          <div class="repo-card__links">
-            <a class="link" href="https://github.com/CodeChen-1/GymnasticsApp" target="_blank" rel="noreferrer">View repository</a>
+            <a class="link" href="diagrams/road-safety-dashboard.html" target="_blank" rel="noreferrer">Read architecture</a>
+            <a class="link" href="https://github.com/CodeChen-1/Data-Visualisation-Project" target="_blank" rel="noreferrer">View repository</a>
           </div>
         </article>
         <article class="repo-card" data-cats="web">
@@ -1034,6 +1176,26 @@
           <p>Python, OpenCV, and Pillow saving camera outlines as PDF.</p>
           <div class="repo-card__links">
             <a class="link" href="https://github.com/CodeChen-1/CamScanner" target="_blank" rel="noreferrer">View repository</a>
+          </div>
+        </article>
+        <article class="repo-card" data-cats="android">
+          <div class="repo-card__top">
+            <span class="repo-lang" style="--c:#b38cb4">Kotlin</span>
+          </div>
+          <h3>Gymnastics scoring app</h3>
+          <p>Kotlin Material 3 app tracking apparatus routines.</p>
+          <div class="repo-card__links">
+            <a class="link" href="https://github.com/CodeChen-1/GymnasticsApp" target="_blank" rel="noreferrer">View repository</a>
+          </div>
+        </article>
+        <article class="repo-card" data-cats="android">
+          <div class="repo-card__top">
+            <span class="repo-lang" style="--c:#b38cb4">Kotlin</span>
+          </div>
+          <h3>Rent a car</h3>
+          <p>Kotlin Android rental simulation with virtual credits.</p>
+          <div class="repo-card__links">
+            <a class="link" href="https://github.com/CodeChen-1/RentACar" target="_blank" rel="noreferrer">View repository</a>
           </div>
         </article>
       </div>
@@ -1111,16 +1273,84 @@
           </li>
         </ul>
       </div>
-      <div class="stack-tools" aria-label="Core technologies used in repositories">
-        <span class="ic-chip"><img data-icon="react" src="assets/icons/react.svg" alt="" width="24" height="24">React 19</span>
-        <span class="ic-chip"><img data-icon="typescript" src="assets/icons/typescript.svg" alt="" width="24" height="24">TypeScript</span>
-        <span class="ic-chip"><img data-icon="javascript" src="assets/icons/javascript.svg" alt="" width="24" height="24">JavaScript</span>
-        <span class="ic-chip"><img data-icon="python" src="assets/icons/python.svg" alt="" width="24" height="24">Python</span>
-        <span class="ic-chip"><img data-icon="fastapi" src="assets/icons/fastapi.svg" alt="" width="24" height="24">FastAPI</span>
-        <span class="ic-chip"><img data-icon="postgres" src="assets/icons/postgres.svg" alt="" width="24" height="24">PostgreSQL</span>
-        <span class="ic-chip"><img data-icon="kotlin" src="assets/icons/kotlin.svg" alt="" width="24" height="24">Kotlin</span>
-        <span class="ic-chip"><img data-icon="java" src="assets/icons/java.svg" alt="" width="24" height="24">Java</span>
-        <span class="ic-chip"><img data-icon="d3" src="assets/icons/d3.svg" alt="" width="24" height="24">D3.js</span>
+      <div class="stack-groups">
+        <div class="stack-group" aria-label="Frameworks and stack">
+          <div class="stack-group__head">
+            <p class="stack-group__label"><span class="stack-group__dot" aria-hidden="true"></span>Frameworks &amp; Stack</p>
+            <span class="stack-group__count">15</span>
+          </div>
+          <div class="stack-rows-list">
+            <div class="stack-row">
+              <span class="stack-row__cat">Web &amp; API</span>
+              <div class="stack-tags">
+                <span class="stack-tag">React 19</span>
+                <span class="stack-tag">FastAPI</span>
+                <span class="stack-tag">Flask</span>
+                <span class="stack-tag">D3.js</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-row__cat">Data &amp; DB</span>
+              <div class="stack-tags">
+                <span class="stack-tag">PostgreSQL</span>
+                <span class="stack-tag">SQLite</span>
+                <span class="stack-tag">Alembic</span>
+                <span class="stack-tag">Room / MVVM</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-row__cat">AI &amp; Vision</span>
+              <div class="stack-tags">
+                <span class="stack-tag">scikit-learn</span>
+                <span class="stack-tag">YOLOv8</span>
+                <span class="stack-tag">OpenCV</span>
+                <span class="stack-tag">MCP</span>
+                <span class="stack-tag">Gemini API</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-row__cat">Testing</span>
+              <div class="stack-tags">
+                <span class="stack-tag">Pytest</span>
+                <span class="stack-tag">Playwright</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stack-group" aria-label="Tools and platforms">
+          <div class="stack-group__head">
+            <p class="stack-group__label"><span class="stack-group__dot" aria-hidden="true"></span>Tools &amp; Platforms</p>
+            <span class="stack-group__count">11</span>
+          </div>
+          <div class="stack-rows-list">
+            <div class="stack-row">
+              <span class="stack-row__cat">Dev &amp; Deploy</span>
+              <div class="stack-tags">
+                <span class="stack-tag">Git &amp; GitHub</span>
+                <span class="stack-tag">Android Studio</span>
+                <span class="stack-tag">Vercel</span>
+                <span class="stack-tag">Neon</span>
+                <span class="stack-tag">uv</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-row__cat">Data &amp; Design</span>
+              <div class="stack-tags">
+                <span class="stack-tag">KNIME</span>
+                <span class="stack-tag">Figma</span>
+                <span class="stack-tag">WordPress &amp; Wix</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-row__cat">AI Coding</span>
+              <div class="stack-tags">
+                <span class="stack-tag">Antigravity</span>
+                <span class="stack-tag">OpenCode</span>
+                <span class="stack-tag">Codex</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1223,26 +1453,7 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script>
 (() => {
-  const toggle = document.getElementById('projects-motion-toggle');
   const cards = [...document.querySelectorAll('#projects .card')];
-  let sectionPaused = false;
-  const setCardPaused = (card, wantPaused) => {
-    const btn = card.querySelector('.loop-pause');
-    if (!btn) return;
-    if ((btn.getAttribute('aria-pressed') === 'true') !== wantPaused) btn.click();
-  };
-  cards.forEach(card => {
-    card.addEventListener('pointerenter', () => setCardPaused(card, true));
-    card.addEventListener('pointerleave', () => { if (!sectionPaused) setCardPaused(card, false); });
-  });
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      sectionPaused = !sectionPaused;
-      toggle.setAttribute('aria-pressed', String(sectionPaused));
-      toggle.textContent = sectionPaused ? 'Play previews' : 'Pause previews';
-      cards.forEach(card => setCardPaused(card, sectionPaused));
-    });
-  }
   const archData = {
     roomflow: {
       nodes: [
@@ -1304,25 +1515,25 @@
       label: 'Open diagram →',
       href: 'diagrams/misinformation-detection.html'
     },
-    parking: {
+    budget: {
       nodes: [
-        ['Streams', 'IN / OUT Cams', '5s gate throttle'],
-        ['Vision', 'YOLOv8 + OCR', 'Zone-cropped plate'],
-        ['Storage', 'SQLite + Flask', 'Live count + CSV']
+        ['UI', 'Kotlin + MVVM', 'LiveData views'],
+        ['Logic', 'BudgetRepo', 'Smart round-up'],
+        ['Storage', 'Room SQLite', '5 tables · v3']
       ],
       metrics: [
-        ['Pipeline', '2-stage ALPR'],
-        ['Streaming', 'Dual MJPEG'],
-        ['Output', 'CSV + Chart.js']
+        ['Platform', 'Android (SDK 24+)'],
+        ['Forecast', '90-day goal track'],
+        ['Verification', '30+ UI/DB tests']
       ],
       trace: [
-        ['IN / OUT streams', '5s gate ROI crop'],
-        ['YOLOv8 + EasyOCR', 'Plate extracted & logged'],
-        ['GET /current-count', 'SQLite occupancy synced']
+        ['Log expense', 'Monthly limit check'],
+        ['performRoundUp()', 'Spare change → goal'],
+        ['getGoalForecast()', 'On track / At risk']
       ],
-      caption: 'Dual-camera plate logging with occupancy dashboard',
+      caption: 'Offline-first RM budgeting with automated round-ups',
       label: 'Open diagram →',
-      href: 'diagrams/parking-monitoring.html'
+      href: 'diagrams/budget-milestone-tracker.html'
     }
   };
   const archWin = document.querySelector('.arch-win');
@@ -1512,18 +1723,18 @@
   };
 
   const cmdItems = [
-    { group: 'Projects', title: 'Misinformation detection app', sub: 'React 19 · FastAPI · Hybrid Random Forest · 91 tests', badge: 'Repo', keys: 'ml python tfidf d3 web', url: 'https://github.com/CodeChen-1/Misinformation-Detection-System' },
     { group: 'Projects', title: 'RoomFlow booking app', sub: 'TypeScript · FastAPI · PostgreSQL · Playwright', badge: 'Repo', keys: 'postgres alembic pytest e2e web', url: 'https://github.com/CodeChen-1/RoomFlow' },
-    { group: 'Projects', title: 'Task management system', sub: 'FastAPI · SQLAlchemy · SQLite · JWT · CLI', badge: 'Repo', keys: 'python pytest auth api', url: 'https://github.com/CodeChen-1/Task-Management-System' },
+    { group: 'Projects', title: 'Support triage agent', sub: 'FastAPI · PostgreSQL · Gemini · Read-only MCP server · 12-case evals', badge: 'Repo', keys: 'python fastapi postgres gemini mcp agent ai triage', url: 'https://github.com/CodeChen-1/support-triage' },
+    { group: 'Projects', title: 'Misinformation detection app', sub: 'React 19 · FastAPI · Hybrid Random Forest · 91 tests', badge: 'Repo', keys: 'ml python tfidf d3 web', url: 'https://github.com/CodeChen-1/Misinformation-Detection-System' },
     { group: 'Projects', title: 'Budget milestone tracker', sub: 'Kotlin · MVVM · Room · 30+ instrumented tests', badge: 'Repo', keys: 'android mobile room', url: 'https://github.com/CodeChen-1/BudgetMilestoneTracker' },
-    { group: 'Projects', title: 'Road safety enforcement dashboard', sub: 'D3.js v7 · TopoJSON · 2020–2024 Australian data', badge: 'Repo', keys: 'javascript visualization data', url: 'https://github.com/CodeChen-1/Data-Visualisation-Project' },
     { group: 'Projects', title: 'Parking monitoring system', sub: 'Flask · YOLOv8 · OpenCV · EasyOCR · SQLite', badge: 'Repo', keys: 'python vision ocr', url: 'https://github.com/CodeChen-1/Parking-Monitoring-System' },
-    { group: 'Projects', title: 'Rent a car', sub: 'Kotlin Android rental simulation with virtual credits', badge: 'Repo', keys: 'android mobile', url: 'https://github.com/CodeChen-1/RentACar' },
-    { group: 'Projects', title: 'Gymnastics scoring app', sub: 'Kotlin Material 3 app tracking apparatus routines', badge: 'Repo', keys: 'android mobile', url: 'https://github.com/CodeChen-1/GymnasticsApp' },
+    { group: 'Projects', title: 'Smart Download Manager', sub: 'Java 17 · Concurrent CLI · Offline Web UI · 5 test suites', badge: 'Repo', keys: 'java concurrency range retry download cli', url: 'https://github.com/CodeChen-1/Smart-Download-Manager' },
+    { group: 'Projects', title: 'Task management system', sub: 'FastAPI · SQLAlchemy · SQLite · JWT · CLI', badge: 'Repo', keys: 'python pytest auth api', url: 'https://github.com/CodeChen-1/Task-Management-System' },
+    { group: 'Projects', title: 'Road safety enforcement dashboard', sub: 'D3.js v7 · TopoJSON · 2020–2024 Australian data', badge: 'Repo', keys: 'javascript visualization data', url: 'https://github.com/CodeChen-1/Data-Visualisation-Project' },
     { group: 'Projects', title: 'Study session planner', sub: 'Focus timer, spaced-repetition recall, and CSV export', badge: 'Repo', keys: 'javascript node test', url: 'https://github.com/CodeChen-1/Study-Session-Planner' },
     { group: 'Projects', title: 'IP webcam document scanner', sub: 'Python · OpenCV · Pillow PDF scanner', badge: 'Repo', keys: 'vision pdf camera', url: 'https://github.com/CodeChen-1/CamScanner' },
-    { group: 'Projects', title: 'Smart Download Manager', sub: 'Java 17 · Concurrent CLI · Offline Web UI · 5 test suites', badge: 'Repo', keys: 'java concurrency range retry download cli', url: 'https://github.com/CodeChen-1/Smart-Download-Manager' },
-    { group: 'Projects', title: 'Support triage agent', sub: 'FastAPI · PostgreSQL · Gemini · Read-only MCP server · 12-case evals', badge: 'Repo', keys: 'python fastapi postgres gemini mcp agent ai triage', url: 'https://github.com/CodeChen-1/support-triage' },
+    { group: 'Projects', title: 'Gymnastics scoring app', sub: 'Kotlin Material 3 app tracking apparatus routines', badge: 'Repo', keys: 'android mobile', url: 'https://github.com/CodeChen-1/GymnasticsApp' },
+    { group: 'Projects', title: 'Rent a car', sub: 'Kotlin Android rental simulation with virtual credits', badge: 'Repo', keys: 'android mobile', url: 'https://github.com/CodeChen-1/RentACar' },
 
     { group: 'Architecture', title: 'Misinformation detection architecture', sub: 'Archify interactive system diagram', badge: 'Diagram', keys: 'react fastapi ml', url: 'diagrams/misinformation-detection.html' },
     { group: 'Architecture', title: 'RoomFlow architecture', sub: 'Archify interactive system diagram', badge: 'Diagram', keys: 'postgres booking exclusion', url: 'diagrams/roomflow.html' },
@@ -1546,7 +1757,6 @@
         window.location.href = 'mailto:chenlucky74@gmail.com';
       }
     } },
-    { group: 'Actions', title: 'Toggle card preview animations', sub: 'Pause or resume the 4 flagship demos', badge: 'Toggle', keys: 'motion play pause', run: () => { if (toggle) toggle.click(); } },
     { group: 'Actions', title: 'Open GitHub profile', sub: 'github.com/CodeChen-1', badge: 'External', keys: 'profile repos', url: 'https://github.com/CodeChen-1' }
   ];
 
